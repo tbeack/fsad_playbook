@@ -1,5 +1,13 @@
 ## Changes in This Version
 
+### v4.1.91 — 2026-12-01
+
+**Claude Code v2.1.333 updates (CBP-818 to CBP-820)**
+
+- **CBP-818 — [Claude] `/code-review` follows REVIEW.md from the default branch.** Updated the `/code-review` cheat-sheet row: a local review now also follows a root `REVIEW.md` from the repository's default branch, so it applies even when the current branch has no copy of its own checked out (v2.1.333).
+- **CBP-819 — [Claude] Stop one workflow agent, keep the rest running.** Updated the `/workflows` cheat-sheet row: Claude can now stop a single running agent of a workflow on its own while the rest of the run continues (v2.1.333).
+- **CBP-820 — [Claude] Notice when a held cross-session message expires.** Updated the cross-session `SendMessage` paragraph: Claude now shows a notice when a held message from another session expires unanswered, instead of it silently disappearing (v2.1.333).
+
 ### v4.1.90 — 2026-11-25
 
 **Claude Code v2.1.332 updates (CBP-814 to CBP-817)**

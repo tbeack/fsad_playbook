@@ -855,3 +855,7 @@
 - [x] `CBP-815` [Claude] Add skills from MCP servers (beta) note — `server:skill` naming (v2.1.332) → [task-cbp-815.md](task-cbp-815.md)
 - [x] `CBP-816` [Claude] Update Code Mode collapsible — worktree/artifact safety (v2.1.332) → [task-cbp-816.md](task-cbp-816.md)
 - [x] `CBP-817` [Claude] Add "Always deliver" note for held cross-session messages (v2.1.332) → [task-cbp-817.md](task-cbp-817.md)
+
+- [x] `CBP-818` [Claude] Update `/code-review` row — follows root REVIEW.md from the repo's default branch (v2.1.333) → [task-cbp-818.md](task-cbp-818.md)
+- [x] `CBP-819` [Claude] Update `/workflows` row — Claude can stop one running agent while others continue (v2.1.333) → [task-cbp-819.md](task-cbp-819.md)
+- [x] `CBP-820` [Claude] Add notice when a held cross-session message expires unanswered (v2.1.333) → [task-cbp-820.md](task-cbp-820.md)
