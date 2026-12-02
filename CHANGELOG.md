@@ -1,5 +1,15 @@
 ## Changes in This Version
 
+### v4.1.92 — 2026-12-02
+
+**Claude Code v2.1.334 updates (CBP-821 to CBP-825)**
+
+- **CBP-821 — [Claude] `/model` search box.** Updated the `/model` cheat-sheet row: when the list has more than 25 models, the picker now also gets a search box matching names and model IDs (v2.1.334).
+- **CBP-822 — [Claude] `/config` Auto-compact window row.** Updated the `/config` cheat-sheet row: a new row lets you see and change the token size at which `/autocompact` triggers compaction, without setting `CLAUDE_CODE_AUTO_COMPACT_WINDOW` by hand (v2.1.334).
+- **CBP-823 — [Claude] Lower default auto-compact window on 1M models.** Updated the Context Management collapsible: the default auto-compact window on most current 1M-context models is dropping to near 400K tokens, in interactive, `-p`, and Agent SDK sessions alike, rolling out and already on for third-party providers and telemetry-off sessions (v2.1.334).
+- **CBP-824 — [Claude] Folder-level REVIEW.md for local reviews.** Updated the `/code-review` cheat-sheet row: local reviews now also follow `REVIEW.md` files in folders above a committed change, not just the repo root (v2.1.334).
+- **CBP-825 — [Claude] PostToolUse rewrite-mismatch error.** Updated the PostToolUse output replacement note: a managed `PostToolUse` hook's rewrite that a tool can't use now reaches Claude as an error saying so, instead of failing silently (v2.1.334).
+
 ### v4.1.91 — 2026-12-01
 
 **Claude Code v2.1.333 updates (CBP-818 to CBP-820)**

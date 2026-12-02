@@ -6,6 +6,17 @@
     </header>
     <div class="changelog-body">
       <section>
+        <h3>v4.1.92 <span class="changelog-date">· 2026-12-02</span></h3>
+        <p><strong>Claude Code v2.1.334 updates (CBP-821 to CBP-825).</strong></p>
+        <ul>
+          <li><strong>CBP-821 — [Claude] <code>/model</code> search box.</strong> Updated the <code>/model</code> cheat-sheet row: when the list has more than 25 models, the picker now also gets a search box matching names and model IDs (v2.1.334).</li>
+          <li><strong>CBP-822 — [Claude] <code>/config</code> Auto-compact window row.</strong> Updated the <code>/config</code> cheat-sheet row: a new row lets you see and change the token size at which <code>/autocompact</code> triggers compaction, without setting <code>CLAUDE_CODE_AUTO_COMPACT_WINDOW</code> by hand (v2.1.334).</li>
+          <li><strong>CBP-823 — [Claude] Lower default auto-compact window on 1M models.</strong> Updated the Context Management collapsible: the default auto-compact window on most current 1M-context models is dropping to near 400K tokens, in interactive, <code>-p</code>, and Agent SDK sessions alike, rolling out and already on for third-party providers and telemetry-off sessions (v2.1.334).</li>
+          <li><strong>CBP-824 — [Claude] Folder-level REVIEW.md for local reviews.</strong> Updated the <code>/code-review</code> cheat-sheet row: local reviews now also follow <code>REVIEW.md</code> files in folders above a committed change, not just the repo root (v2.1.334).</li>
+          <li><strong>CBP-825 — [Claude] PostToolUse rewrite-mismatch error.</strong> Updated the PostToolUse output replacement note: a managed <code>PostToolUse</code> hook's rewrite that a tool can't use now reaches Claude as an error saying so, instead of failing silently (v2.1.334).</li>
+        </ul>
+      </section>
+      <section>
         <h3>v4.1.91 <span class="changelog-date">· 2026-12-01</span></h3>
         <p><strong>Claude Code v2.1.333 updates (CBP-818 to CBP-820).</strong></p>
         <ul>

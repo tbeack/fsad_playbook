@@ -859,3 +859,9 @@
 - [x] `CBP-818` [Claude] Update `/code-review` row — follows root REVIEW.md from the repo's default branch (v2.1.333) → [task-cbp-818.md](task-cbp-818.md)
 - [x] `CBP-819` [Claude] Update `/workflows` row — Claude can stop one running agent while others continue (v2.1.333) → [task-cbp-819.md](task-cbp-819.md)
 - [x] `CBP-820` [Claude] Add notice when a held cross-session message expires unanswered (v2.1.333) → [task-cbp-820.md](task-cbp-820.md)
+
+- [x] `CBP-821` [Claude] Update `/model` row — search box for lists with >25 models (v2.1.334) → [task-cbp-821.md](task-cbp-821.md)
+- [x] `CBP-822` [Claude] Add `/config` Auto-compact window row note (v2.1.334) → [task-cbp-822.md](task-cbp-822.md)
+- [x] `CBP-823` [Claude] Update Context Management collapsible — default auto-compact window drops to ~400K on 1M models (v2.1.334) → [task-cbp-823.md](task-cbp-823.md)
+- [x] `CBP-824` [Claude] Update `/code-review` row — folder-level REVIEW.md for local reviews (v2.1.334) → [task-cbp-824.md](task-cbp-824.md)
+- [x] `CBP-825` [Claude] Update PostToolUse output replacement note — rewrite-mismatch error (v2.1.334) → [task-cbp-825.md](task-cbp-825.md)
