@@ -865,3 +865,9 @@
 - [x] `CBP-823` [Claude] Update Context Management collapsible — default auto-compact window drops to ~400K on 1M models (v2.1.334) → [task-cbp-823.md](task-cbp-823.md)
 - [x] `CBP-824` [Claude] Update `/code-review` row — folder-level REVIEW.md for local reviews (v2.1.334) → [task-cbp-824.md](task-cbp-824.md)
 - [x] `CBP-825` [Claude] Update PostToolUse output replacement note — rewrite-mismatch error (v2.1.334) → [task-cbp-825.md](task-cbp-825.md)
+
+- [x] `CBP-826` [Claude] Add `claude mcp add --web` to `/mcp` row (v2.1.335) → [task-cbp-826.md](task-cbp-826.md)
+- [x] `CBP-827` [Claude] Cloud sessions load `.claude/skills` plugins/mods; hook `../` traversal gotcha (v2.1.335) → [task-cbp-827.md](task-cbp-827.md)
+- [x] `CBP-828` [Claude] Update `/login` row — org-gateway SSO over SSH / no-display Linux (v2.1.335) → [task-cbp-828.md](task-cbp-828.md)
+- [x] `CBP-829` [Claude] Add `Interrupt` hook event (v2.1.335) → [task-cbp-829.md](task-cbp-829.md)
+- [x] `CBP-830` [Claude] Add `/access` command row — verification programs (v2.1.335) → [task-cbp-830.md](task-cbp-830.md)

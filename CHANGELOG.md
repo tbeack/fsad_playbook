@@ -1,5 +1,15 @@
 ## Changes in This Version
 
+### v4.1.93 — 2026-12-03
+
+**Claude Code v2.1.335 updates (CBP-826 to CBP-830)**
+
+- **CBP-826 — [Claude] `claude mcp add --web`.** Updated the `/mcp` cheat-sheet row: a new CLI flag adds a remote MCP server as a claude.ai connector straight from the terminal, on paid plans (v2.1.335).
+- **CBP-827 — [Claude] Cloud sessions load `.claude/skills` plugins/mods.** Updated the "Auto-load from `.claude/skills/`" bullet: cloud sessions now also load plugins and mods placed this way, with a gotcha — a hook that reaches out of its plugin's folder with `../` fails there and can block shell commands (v2.1.335).
+- **CBP-828 — [Claude] `/login` org-gateway SSO over SSH / no display.** Updated the `/login` cheat-sheet row: you can now finish signing in to your organization's gateway through its identity provider over SSH or on Linux with no display (v2.1.335).
+- **CBP-829 — [Claude] `Interrupt` hook event.** Added a Core hooks table row: this new hook fires when a turn is interrupted and reports whether a person, another session, or the system stopped it; bumped the hook event count to 32 (v2.1.335).
+- **CBP-830 — [Claude] `/access` command.** Added a cheat-sheet row: view the verification programs your claude.ai account is enrolled in, such as the Cyber Verification Program (v2.1.335).
+
 ### v4.1.92 — 2026-12-02
 
 **Claude Code v2.1.334 updates (CBP-821 to CBP-825)**

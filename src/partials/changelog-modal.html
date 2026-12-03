@@ -6,6 +6,17 @@
     </header>
     <div class="changelog-body">
       <section>
+        <h3>v4.1.93 <span class="changelog-date">· 2026-12-03</span></h3>
+        <p><strong>Claude Code v2.1.335 updates (CBP-826 to CBP-830).</strong></p>
+        <ul>
+          <li><strong>CBP-826 — [Claude] <code>claude mcp add --web</code>.</strong> Updated the <code>/mcp</code> cheat-sheet row: a new CLI flag adds a remote MCP server as a claude.ai connector straight from the terminal, on paid plans (v2.1.335).</li>
+          <li><strong>CBP-827 — [Claude] Cloud sessions load <code>.claude/skills</code> plugins/mods.</strong> Updated the "Auto-load from <code>.claude/skills/</code>" bullet: cloud sessions now also load plugins and mods placed this way, with a gotcha — a hook that reaches out of its plugin's folder with <code>../</code> fails there and can block shell commands (v2.1.335).</li>
+          <li><strong>CBP-828 — [Claude] <code>/login</code> org-gateway SSO over SSH / no display.</strong> Updated the <code>/login</code> cheat-sheet row: you can now finish signing in to your organization's gateway through its identity provider over SSH or on Linux with no display (v2.1.335).</li>
+          <li><strong>CBP-829 — [Claude] <code>Interrupt</code> hook event.</strong> Added a Core hooks table row: this new hook fires when a turn is interrupted and reports whether a person, another session, or the system stopped it; bumped the hook event count to 32 (v2.1.335).</li>
+          <li><strong>CBP-830 — [Claude] <code>/access</code> command.</strong> Added a cheat-sheet row: view the verification programs your claude.ai account is enrolled in, such as the Cyber Verification Program (v2.1.335).</li>
+        </ul>
+      </section>
+      <section>
         <h3>v4.1.92 <span class="changelog-date">· 2026-12-02</span></h3>
         <p><strong>Claude Code v2.1.334 updates (CBP-821 to CBP-825).</strong></p>
         <ul>
