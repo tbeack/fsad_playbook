@@ -6,6 +6,18 @@
     </header>
     <div class="changelog-body">
       <section>
+        <h3>v4.1.94 <span class="changelog-date">· 2026-12-04</span></h3>
+        <p><strong>Claude Code v2.1.336 updates (CBP-831 to CBP-836).</strong></p>
+        <ul>
+          <li><strong>CBP-831 — [Claude] <code>CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS</code>.</strong> Added a retry-watchdog env var row: unattended retry mode can now end a subagent's wait at some usage limits instead of sleeping until they reset (v2.1.336).</li>
+          <li><strong>CBP-832 — [Claude] <code>BASH_DEFAULT_BACKGROUND_TIMEOUT_MS</code>.</strong> Updated the Monitor Tool collapsible: this new env var lengthens the default time limit of background shell commands in the Agent SDK and cloud sessions, leaving foreground timeouts alone (v2.1.336).</li>
+          <li><strong>CBP-833 — [Claude] Notice when automatic compaction gives up.</strong> Updated the Context Management collapsible: Claude Code now says explicitly when automatic compaction gives up (v2.1.336).</li>
+          <li><strong>CBP-834 — [Claude] In-process teammate permission prompts from Remote Control.</strong> Updated the Agent Teams collapsible: a permission prompt from an in-process agent teammate can now be answered from Remote Control (v2.1.336).</li>
+          <li><strong>CBP-835 — [Claude] <code>claude plugin validate</code> <code>bin/</code> warning.</strong> Updated the plugin structure bullet: validate now warns on a plugin with files in its <code>bin/</code> folder, which claude.ai refuses, and <code>--strict</code> fails such a plugin (v2.1.336).</li>
+          <li><strong>CBP-836 — [Claude] Mods API: <code>$.process.open</code> and <code>view.isScrolledBack</code>.</strong> Updated the mods API paragraph: a new call holds a long-lived child process for a mod, and a new property tells a mod when the fullscreen transcript is scrolled away from the bottom (v2.1.336).</li>
+        </ul>
+      </section>
+      <section>
         <h3>v4.1.93 <span class="changelog-date">· 2026-12-03</span></h3>
         <p><strong>Claude Code v2.1.335 updates (CBP-826 to CBP-830).</strong></p>
         <ul>

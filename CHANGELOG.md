@@ -1,5 +1,16 @@
 ## Changes in This Version
 
+### v4.1.94 — 2026-12-04
+
+**Claude Code v2.1.336 updates (CBP-831 to CBP-836)**
+
+- **CBP-831 — [Claude] `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS`.** Added a retry-watchdog env var row: unattended retry mode can now end a subagent's wait at some usage limits instead of sleeping until they reset (v2.1.336).
+- **CBP-832 — [Claude] `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS`.** Updated the Monitor Tool collapsible: this new env var lengthens the default time limit of background shell commands in the Agent SDK and cloud sessions, leaving foreground timeouts alone (v2.1.336).
+- **CBP-833 — [Claude] Notice when automatic compaction gives up.** Updated the Context Management collapsible: Claude Code now says explicitly when automatic compaction gives up (v2.1.336).
+- **CBP-834 — [Claude] In-process teammate permission prompts from Remote Control.** Updated the Agent Teams collapsible: a permission prompt from an in-process agent teammate can now be answered from Remote Control (v2.1.336).
+- **CBP-835 — [Claude] `claude plugin validate` `bin/` warning.** Updated the plugin structure bullet: validate now warns on a plugin with files in its `bin/` folder, which claude.ai refuses, and `--strict` fails such a plugin (v2.1.336).
+- **CBP-836 — [Claude] Mods API: `$.process.open` and `view.isScrolledBack`.** Updated the mods API paragraph: a new call holds a long-lived child process for a mod, and a new property tells a mod when the fullscreen transcript is scrolled away from the bottom (v2.1.336).
+
 ### v4.1.93 — 2026-12-03
 
 **Claude Code v2.1.335 updates (CBP-826 to CBP-830)**

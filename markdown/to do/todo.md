@@ -871,3 +871,10 @@
 - [x] `CBP-828` [Claude] Update `/login` row — org-gateway SSO over SSH / no-display Linux (v2.1.335) → [task-cbp-828.md](task-cbp-828.md)
 - [x] `CBP-829` [Claude] Add `Interrupt` hook event (v2.1.335) → [task-cbp-829.md](task-cbp-829.md)
 - [x] `CBP-830` [Claude] Add `/access` command row — verification programs (v2.1.335) → [task-cbp-830.md](task-cbp-830.md)
+
+- [x] `CBP-831` [Claude] Add `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` row (v2.1.336) → [task-cbp-831.md](task-cbp-831.md)
+- [x] `CBP-832` [Claude] Add `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS` note to Monitor Tool collapsible (v2.1.336) → [task-cbp-832.md](task-cbp-832.md)
+- [x] `CBP-833` [Claude] Add "automatic compaction gives up" notice bullet (v2.1.336) → [task-cbp-833.md](task-cbp-833.md)
+- [x] `CBP-834` [Claude] Add in-process teammate permission prompts from Remote Control bullet (v2.1.336) → [task-cbp-834.md](task-cbp-834.md)
+- [x] `CBP-835` [Claude] Add `claude plugin validate` `bin/` folder warning note (v2.1.336) → [task-cbp-835.md](task-cbp-835.md)
+- [x] `CBP-836` [Claude] Add mods API `$.process.open` + `view.isScrolledBack` note (v2.1.336) → [task-cbp-836.md](task-cbp-836.md)
