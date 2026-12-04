@@ -370,6 +370,8 @@ orders, and payments.
 
     <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:1.5rem;"><strong>Lazy startup for optional stdio servers (rust-v0.172.0):</strong> an optional stdio MCP server with a cached tool list now starts on its first tool call by default, rather than at session start — pairs with <code>startup_grace_sec</code> above for servers that are slow to start but rarely used.</p>
 
+    <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:1.5rem;"><strong>MCP connection sharing by default (rust-v0.173.0):</strong> Codex shares MCP connections by default. Older local servers that need <code>initialize</code> as their first request also work.</p>
+
     <div class="step-card">
       <span class="step-number">1</span>
       <h3>Add an MCP Server</h3>
@@ -822,7 +824,7 @@ Guided deployment to staging and production environments.
     <h3 style="font-family:var(--font-display); font-size:1.3rem; margin-top:2rem; margin-bottom:1rem;">Configuration</h3>
     <p style="max-width:700px; line-height:1.7; margin-bottom:1rem; font-size:0.9rem; color:var(--text-secondary);">Enable hooks with <code>[features] codex_hooks = true</code> (default). Define hooks inline in <code>config.toml</code> or in a separate <code>hooks.json</code>. Project-scoped hooks go in <code>.codex/config.toml</code> and only load in trusted projects.</p>
 
-    <p style="max-width:700px; line-height:1.7; margin-bottom:1rem; font-size:0.9rem; color:var(--text-secondary);"><strong>Async and MCP-tool hooks (rust-v0.148.0):</strong> a hook can now run asynchronously — Codex fires it and continues the turn instead of waiting for it to finish — and a hook can invoke an MCP tool directly instead of shelling out to a script. Hook listings show each hook's execution mode, so blocking hooks are distinguishable from background ones at a glance. A hook that exceeds its <code>timeout</code> now has its entire process tree terminated rather than just the top-level process, so orphaned children no longer linger, and hook runtimes refresh after plugin changes.</p>
+    <p style="max-width:700px; line-height:1.7; margin-bottom:1rem; font-size:0.9rem; color:var(--text-secondary);"><strong>Async and MCP-tool hooks (rust-v0.148.0):</strong> a hook can now run asynchronously — Codex fires it and continues the turn instead of waiting for it to finish — and a hook can invoke an MCP tool directly instead of shelling out to a script. Hook listings show each hook's execution mode, so blocking hooks are distinguishable from background ones at a glance. A hook that exceeds its <code>timeout</code> now has its entire process tree terminated rather than just the top-level process, so orphaned children no longer linger, and hook runtimes refresh after plugin changes. As of rust-v0.173.0, synchronous command and MCP tool hooks accept <code>onFailure = "block"</code>. Set that field on a <code>PreToolUse</code> hook and a failure blocks the tool without needing exit code 2.</p>
 
     <div class="collapsible open" style="margin-top:0.5rem;">
       <div class="collapsible-header">
@@ -844,6 +846,7 @@ Guided deployment to staging and production environments.
 <span class="val">command</span>       = <span class="str">"/usr/bin/python3 ~/.codex/hooks/check-command.py"</span>
 <span class="val">timeout</span>       = 10
 <span class="val">statusMessage</span> = <span class="str">"Checking command safety"</span>
+<span class="val">onFailure</span>     = <span class="str">"block"</span>  <span class="cm"># block tool if hook fails (rust-v0.173.0)</span>
 
 <span class="cm"># Fire after any apply_patch / Edit / Write</span>
 <span class="kw">[[hooks.PostToolUse]]</span>
@@ -1001,7 +1004,7 @@ log_path = pathlib.Path.home() / <span class="str">".codex"</span> / <span class
           <tr><td><code>/archive</code></td><td>Archive the current session — protected from resume or fork until restored. CLI: <code>codex archive</code> / <code>codex unarchive</code>, or archive and restore directly from the resume picker. (v0.136.0, picker support rust-v0.148.0)</td></tr>
           <tr><td><code>/delete</code></td><td>Permanently delete the current session with confirmation. Cleans up subagent threads. Also available as <code>codex delete</code>. (v0.140.0)</td></tr>
           <tr><td><code>/compact</code></td><td>Summarize conversation to free context tokens</td></tr>
-          <tr><td><code>/diff</code></td><td>Show current changes (staged and unstaged); workspace-aware — diff is scoped to your project root</td></tr>
+          <tr><td><code>/diff</code></td><td>Show current changes (staged and unstaged) in a panel beside the chat; workspace-aware, so the diff is scoped to your project root. File citations show the cited line range highlighted. Supported terminals preview Markdown images in replies (rust-v0.174.0).</td></tr>
           <tr><td><code>/cd</code> <code>&lt;path&gt;</code></td><td>Change the session's working directory (rust-v0.149.0)</td></tr>
           <tr><td><code>/pwd</code></td><td>Print the session's current working directory (rust-v0.149.0)</td></tr>
           <tr><td><code>/cwd</code></td><td>Print the session's current working directory (rust-v0.149.0)</td></tr>
@@ -1020,17 +1023,17 @@ log_path = pathlib.Path.home() / <span class="str">".codex"</span> / <span class
           <tr><td><code>/tui</code></td><td>Toggle fullscreen TUI mode. As of rust-v0.157.0, fullscreen transcripts are <strong>enabled by default</strong> — no opt-in needed. The fullscreen mode adds transcript search, mouse-based text selection, right-click copying, and Shift-click to extend selections. (rust-v0.156.0)</td></tr>
           <tr><td><code>/voice</code></td><td>Start a voice conversation with live transcripts and microphone controls. Voice is enabled by default as of rust-v0.156.0 — no opt-in needed. Press <kbd>F8</kbd> to toggle the microphone, or use <code>/voice settings</code> to pick a different voice. Bundled audio runtimes are included for Linux and Windows. Choose your microphone, speaker, and microphone input channels for voice conversations; preferences are saved locally (rust-v0.161.0).</td></tr>
           <tr><td><code>/vim</code></td><td>Toggle Vim modal editing in the composer. Set <code>vim_mode = true</code> in <code>config.toml</code> to enable by default.</td></tr>
-          <tr><td><code>/config</code></td><td>Open a searchable TUI preferences panel. Search settings across categories, change supported settings immediately, and see which changes require a restart. (rust-v0.163.0)</td></tr>
+          <tr><td><code>/config</code></td><td>Open a searchable TUI preferences panel. Search settings across categories, change supported settings immediately, and see which changes require a restart. (rust-v0.163.0) As of rust-v0.174.0, a reasoning summary picker under Sessions lets you choose Auto, Concise, Detailed, or None.</td></tr>
           <tr><td><code>/presets</code></td><td>Save reusable prompts and slash commands in ten numbered slots, with a keyboard shortcut menu for quick access. (rust-v0.164.0)</td></tr>
           <tr><td><code>/keymap</code> <code>[debug]</code></td><td>Remap TUI keyboard shortcuts interactively. As of rust-v0.150.0 you can bind shortcuts to cycle through permission modes. Use <code>/keymap debug</code> to inspect raw terminal key events — helpful when Vim mode or chord bindings don't register. As of rust-v0.163.0, configure a leader key from within <code>/keymap</code> — the default is <kbd>Ctrl+X</kbd>. Shortcut hints stay open until you choose or cancel, and voice mute moves to <kbd>F9</kbd>.</td></tr>
-          <tr><td><code>/statusline</code></td><td>Configure footer status items — including the estimated thread credits/cost item for eligible workspaces (rust-v0.148.0)</td></tr>
+          <tr><td><code>/statusline</code></td><td>Configure footer status items — including the estimated thread credits/cost item for eligible workspaces (rust-v0.148.0). As of rust-v0.173.0, each row supports alignment: left, center, right, or spread.</td></tr>
           <tr><td><code>/daemon</code></td><td>Update the local background server from within the TUI. As of rust-v0.157.0, the background server starts automatically for eligible interactive sessions — no manual setup required. If server settings are incompatible, Codex presents recovery choices on startup. Use the <code>--no-daemon</code> CLI flag to opt out of automatic startup. (rust-v0.156.0)</td></tr>
           <tr><td><code>/hooks</code></td><td>Browse and toggle configured hooks from the TUI without editing config files</td></tr>
           <tr><td><code>/personality</code></td><td>Set agent personality (friendly / pragmatic / none)</td></tr>
           <tr><td><code>/copy</code></td><td>Copy the latest completed response to clipboard (also <kbd>Ctrl+O</kbd>). As of rust-v0.150.0, opens a picker so you can copy the full response, an individual code block, or a blockquote. As of rust-v0.154.0, copied content preserves formatting when pasted into rich-text apps, and the picker can also copy status output or individual session fields. As of rust-v0.162.0, navigate and copy transcript blocks within the picker; use <kbd>Ctrl+Insert</kbd> to copy selections. Tune mouse-wheel scroll speed with the <code>tui.mouse_scroll_speed</code> config option.</td></tr>
           <tr><td><code>/rename</code></td><td>Rename the current thread — suggests an editable title based on the conversation. Unnamed terminal tasks also receive descriptive titles automatically. (rust-v0.150.0)</td></tr>
           <tr><td><code>/export</code></td><td>Export the complete conversation as Markdown — copy it to the clipboard or write it to a new file (rust-v0.148.0)</td></tr>
-          <tr><td><code>/status</code></td><td>Show session config and token usage metrics. For eligible workspaces, also shows estimated thread credits or cost — the same estimate surfaced in status lines and terminal titles (rust-v0.148.0)</td></tr>
+          <tr><td><code>/status</code></td><td>Open a tabbed report showing live usage, rate limits, and confirmed permissions (rust-v0.174.0). Copy any field or the full report. Eligible workspaces also show estimated thread credits or cost, matching the figures in status lines and terminal titles (rust-v0.148.0).</td></tr>
           <tr><td><code>/usage</code></td><td>View daily, weekly, and cumulative account token activity. Redeem earned usage-limit reset credits directly from this view. (v0.140.0) As of rust-v0.152.0, rate-limit banners shown when you hit a limit also offer inline actions to check usage, manage credits, reset limits, or manage your plan.</td></tr>
           <tr><td><code>/debug-config</code></td><td>Print configuration layers and policy diagnostics</td></tr>
           <tr><td><code>/exit</code></td><td>Close session</td></tr>
@@ -1065,6 +1068,7 @@ log_path = pathlib.Path.home() / <span class="str">".codex"</span> / <span class
           <tr><td><code>codex doctor</code></td><td>Run support-ready diagnostics across runtime, auth, terminal, network, config, storage, and local state. Added in v0.131.0; storage diagnostics added in rust-v0.148.0. Pass <code>--network-only</code> for focused configuration, connectivity, and WebSocket diagnostics (rust-v0.166.0).</td></tr>
           <tr><td><code>codex agents</code></td><td>Open an interactive dashboard to search, start, open, rename, and stop tasks, with configurable shortcuts (rust-v0.149.0). As of rust-v0.167.0, pass <code>--no-daemon</code> to open the command center without starting a background daemon; the command center and session picker now mark unread results. As of rust-v0.169.0, search older tasks by name, prompt preview, or working directory.</td></tr>
           <tr><td><code>codex queue</code></td><td>Send a message to an existing local or remote session without switching into it; reliably wakes idle sessions and resolves duplicate session names (rust-v0.149.0). Pass <code>--resume</code> to also resume an unloaded thread after queueing the message (rust-v0.166.0).</td></tr>
+          <tr><td><code>--cloud</code></td><td>Start a Cloud chat in the terminal instead of a local session (rust-v0.174.0). Use <code>codex resume --cloud</code> to reopen a previous Cloud chat. Pass <code>--env &lt;ENV_ID&gt;</code> to pick a Cloud environment.</td></tr>
         </tbody>
       </table>
     </div>
@@ -1239,7 +1243,7 @@ codex --worktree
         <span class="collapsible-chevron">&#9660;</span>
       </div>
       <div class="collapsible-body"><div class="collapsible-content">
-        <p>As of rust-v0.168.0, you can enable an opt-in terminal workspace that places a persistent side pane beside the main chat. Enable it in <code>config.toml</code> with <code>features.tui_workspace = true</code>. Drag the divider to resize the panes, or press <kbd>leader z</kbd> to zoom the focused pane. As of rust-v0.169.0, the workspace supports multiple side-chat tabs. Switch between tabs with the keyboard or mouse, and saved local side chats reopen after a restart. As of rust-v0.171.0, the terminal workspace is stable and on by default — no config needed. It adds searchable document previews, image previews, and subagent transcripts shown alongside the main conversation.</p>
+        <p>As of rust-v0.168.0, you can enable an opt-in terminal workspace that places a persistent side pane beside the main chat. Enable it in <code>config.toml</code> with <code>features.tui_workspace = true</code>. Drag the divider to resize the panes, or press <kbd>leader z</kbd> to zoom the focused pane. As of rust-v0.169.0, the workspace supports multiple side-chat tabs. Switch between tabs with the keyboard or mouse, and saved local side chats reopen after a restart. As of rust-v0.171.0, the terminal workspace is stable and on by default — no config needed. It adds searchable document previews, image previews, and subagent transcripts shown alongside the main conversation. As of rust-v0.174.0, the Agent Command Center docks beside the full-screen conversation on wide terminals (tui_workspace, on by default).</p>
         <div class="code-block" style="margin-top:0.75rem;">
           <pre><code><span class="cm"># ~/.codex/config.toml — enable the terminal workspace</span>
 <span class="kw">[features]</span>
@@ -1332,6 +1336,7 @@ codex queue &lt;session&gt; "message"
         <p>Use <code>codex exec</code> for headless execution in pipelines. Combine with <code>--json</code> for machine-readable output.</p>
         <p style="margin-top:0.5rem; font-size:0.88rem; color:var(--text-secondary);"><strong>Untrusted directories (rust-v0.169.0):</strong> In directories Codex does not trust, <code>codex exec</code> and <code>codex review</code> keep project configuration and MCP servers disabled, even when you pass <code>--sandbox workspace-write</code>. Add <code>--trust</code> to explicitly save project trust for that directory before running.</p>
         <p style="margin-top:0.5rem; font-size:0.88rem; color:var(--text-secondary);"><strong>Resume restores sandbox + workspace (rust-v0.172.0):</strong> <code>codex exec resume</code> now restores the saved sandbox permissions, working directory, and workspace roots from the original session, unless you explicitly override them.</p>
+        <p style="margin-top:0.5rem; font-size:0.88rem; color:var(--text-secondary);"><strong>Approval policy on exec (rust-v0.174.0):</strong> <code>codex exec</code> honors your configured approvals for new chats and inherits the saved approval policy and reviewer when you resume or fork a session.</p>
         <div class="code-block" style="margin-top:1rem;">
           <pre><code><span class="cm"># Headless execution — no TUI, streams to stderr</span>
 codex exec "fix all lint errors and run tests"
@@ -1401,7 +1406,7 @@ codex exec --approval-mode never <span class="str">"run all tests and report fai
               <tr><td>Azure OpenAI</td><td>Deployed models</td><td>Azure endpoint + API key</td></tr>
               <tr><td>Amazon Bedrock</td><td><code>gpt-5.6</code>, <code>gpt-6-astra</code>, <code>gpt-6-sol</code>, <code>gpt-6-luna</code>, <code>gpt-6.1-sol</code>, hosted foundation models</td><td>Built-in provider — AWS profile + region (rust-v0.148.0); GPT-6-Astra on Mantle/Runtime routes (rust-v0.153.3); GPT-6 Sol and Luna added in rust-v0.157.0; GPT-6.1 Sol is the default in Mantle/Runtime catalogs (rust-v0.159.1) and in the bundled and Bedrock catalogs (rust-v0.161.0); Bedrock supports multi-agent V2 and Ultra reasoning on compatible models, and Mantle accepts AWS GovCloud regions (rust-v0.161.0)</td></tr>
               <tr><td>Ollama</td><td>Local models</td><td>Local endpoint (<code>http://localhost:11434</code>)</td></tr>
-              <tr><td>Google Cloud Vertex AI</td><td>GPT-6.1 Sol, hosted Vertex models</td><td>Built-in provider — set <code>model_provider = "gcp"</code> in <code>config.toml</code>; uses GCP application default credentials. (rust-v0.165.0) As of rust-v0.167.0, enable <code>gcp_setup_wizard</code> to run a guided setup from the TUI under "Sign in another way" — supports Application Default Credentials or a credential file. As of rust-v0.167.2, Codex sends tool updates incrementally by default; set <code>incremental_tools_legacy_gcp = false</code> under <code>[features]</code> in <code>config.toml</code> to opt out.</td></tr>
+              <tr><td>Google Cloud Vertex AI</td><td>GPT-6.1 Sol, hosted Vertex models</td><td>Built-in provider — set <code>model_provider = "gcp"</code> in <code>config.toml</code>; uses GCP application default credentials. (rust-v0.165.0) As of rust-v0.167.0, enable <code>gcp_setup_wizard</code> to run a guided setup from the TUI under "Sign in another way" — supports Application Default Credentials or a credential file. As of rust-v0.167.2, Codex sends tool updates incrementally by default; set <code>incremental_tools_legacy_gcp = false</code> under <code>[features]</code> in <code>config.toml</code> to opt out. As of rust-v0.174.0, terminal sign-in is on by default for Vertex AI and custom gateways — no need to enable <code>gcp_setup_wizard</code>. Compatible HTTPS gateways fill the model picker from their <code>/models</code> endpoint.</td></tr>
               <tr><td>Gemini</td><td><code>gemini-2.5-pro</code></td><td>Google AI API key</td></tr>
               <tr><td>Mistral</td><td><code>mistral-large</code></td><td>Mistral API key</td></tr>
               <tr><td>DeepSeek</td><td><code>deepseek-chat</code></td><td>DeepSeek API key</td></tr>
@@ -1595,7 +1600,16 @@ codex plugin sync</code></pre>
       <div class="collapsible-body"><div class="collapsible-content">
         <p>Run Codex tasks in the cloud instead of locally. Access via the CLI or the web interface at <code>chatgpt.com/codex</code>.</p>
         <div class="code-block" style="margin-top:1rem;">
-          <pre><code><span class="cm"># Manage cloud tasks</span>
+          <pre><code><span class="cm"># Start a Cloud chat from the terminal (rust-v0.174.0)</span>
+codex --cloud
+
+<span class="cm"># Reopen a previous Cloud chat</span>
+codex resume --cloud
+
+<span class="cm"># Start a Cloud chat in a specific environment</span>
+codex --cloud --env &lt;ENV_ID&gt;
+
+<span class="cm"># Manage cloud tasks (web dashboard)</span>
 codex cloud
 
 <span class="cm"># Launch a desktop app version</span>
