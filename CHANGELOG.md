@@ -1,5 +1,20 @@
 ## Changes in This Version
 
+### v4.1.95 — 2026-12-04
+
+**Codex CLI rust-v0.173.0 and rust-v0.174.0 updates (CBP-837 to CBP-846)**
+
+- **CBP-837 — [Codex] `codex --cloud` and `--env`.** Added a CLI flags table row and updated the Codex Cloud code block: start a Cloud chat from the terminal with `codex --cloud`, reopen one with `codex resume --cloud`, and select a Cloud environment with `--env <ENV_ID>` (rust-v0.174.0).
+- **CBP-838 — [Codex] `/status` tabbed report.** Updated the `/status` row: the command now opens a tabbed report covering live usage, rate limits, and confirmed permissions; copy any field or the full report (rust-v0.174.0).
+- **CBP-839 — [Codex] Hook `onFailure = "block"`.** Updated the hooks configuration paragraph and code example: synchronous command and MCP tool hooks now accept `onFailure = "block"` so a failed `PreToolUse` check can block the tool without needing exit code 2 (rust-v0.173.0).
+- **CBP-840 — [Codex] `/diff` panel and file citations.** Updated the `/diff` row: the diff opens in a panel beside the chat, file citations show the cited line range highlighted, and supported terminals preview Markdown images in replies (rust-v0.174.0).
+- **CBP-841 — [Codex] Reasoning summaries in `/config`.** Updated the `/config` row: a reasoning summary picker under Sessions lets you choose Auto, Concise, Detailed, or None (rust-v0.174.0).
+- **CBP-842 — [Codex] Status line row alignment.** Updated the `/statusline` row: each status line row now supports alignment — left, center, right, or spread (rust-v0.173.0).
+- **CBP-843 — [Codex] MCP connection sharing by default.** Added an MCP section paragraph: Codex shares MCP connections by default, and older local servers that need `initialize` as their first request also work (rust-v0.173.0).
+- **CBP-844 — [Codex] Agent Command Center docks beside conversation.** Updated the Terminal Workspace paragraph: the Agent Command Center now docks beside the full-screen conversation on wide terminals (tui_workspace, on by default) (rust-v0.174.0).
+- **CBP-845 — [Codex] Vertex AI terminal sign-in on by default.** Updated the Vertex AI provider row: terminal sign-in is on by default for Vertex AI and custom gateways — no need to enable `gcp_setup_wizard`; compatible HTTPS gateways fill the model picker from their `/models` endpoint (rust-v0.174.0).
+- **CBP-846 — [Codex] `codex exec` approval policy.** Added a Headless Execution paragraph: `codex exec` honors configured approvals for new chats and inherits the saved approval policy and reviewer when you resume or fork a session (rust-v0.174.0).
+
 ### v4.1.94 — 2026-12-04
 
 **Claude Code v2.1.336 updates (CBP-831 to CBP-836)**

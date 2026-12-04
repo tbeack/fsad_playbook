@@ -6,6 +6,22 @@
     </header>
     <div class="changelog-body">
       <section>
+        <h3>v4.1.95 <span class="changelog-date">· 2026-12-04</span></h3>
+        <p><strong>Codex CLI rust-v0.173.0 and rust-v0.174.0 updates (CBP-837 to CBP-846).</strong> Ten tasks covering Cloud chat from the terminal, improved <code>/diff</code> and <code>/status</code>, hook <code>onFailure</code> blocking, reasoning summaries, and Agent Command Center docking.</p>
+        <ul>
+          <li><strong>CBP-837 — [Codex] <code>codex --cloud</code> and <code>--env</code>.</strong> Added a CLI flags table row and updated the Codex Cloud code block: start a Cloud chat from the terminal with <code>codex --cloud</code>, reopen one with <code>codex resume --cloud</code>, and select a Cloud environment with <code>--env &lt;ENV_ID&gt;</code> (rust-v0.174.0).</li>
+          <li><strong>CBP-838 — [Codex] <code>/status</code> tabbed report.</strong> Updated the <code>/status</code> row: the command now opens a tabbed report covering live usage, rate limits, and confirmed permissions; copy any field or the full report (rust-v0.174.0).</li>
+          <li><strong>CBP-839 — [Codex] Hook <code>onFailure = "block"</code>.</strong> Updated the hooks configuration paragraph and code example: synchronous command and MCP tool hooks now accept <code>onFailure = "block"</code> so a failed <code>PreToolUse</code> check can block the tool without needing exit code 2 (rust-v0.173.0).</li>
+          <li><strong>CBP-840 — [Codex] <code>/diff</code> panel and file citations.</strong> Updated the <code>/diff</code> row: the diff opens in a panel beside the chat, file citations show the cited line range highlighted, and supported terminals preview Markdown images in replies (rust-v0.174.0).</li>
+          <li><strong>CBP-841 — [Codex] Reasoning summaries in <code>/config</code>.</strong> Updated the <code>/config</code> row: a reasoning summary picker under Sessions lets you choose Auto, Concise, Detailed, or None (rust-v0.174.0).</li>
+          <li><strong>CBP-842 — [Codex] Status line row alignment.</strong> Updated the <code>/statusline</code> row: each status line row now supports alignment — left, center, right, or spread (rust-v0.173.0).</li>
+          <li><strong>CBP-843 — [Codex] MCP connection sharing by default.</strong> Added an MCP section paragraph: Codex shares MCP connections by default, and older local servers that need <code>initialize</code> as their first request also work (rust-v0.173.0).</li>
+          <li><strong>CBP-844 — [Codex] Agent Command Center docks beside conversation.</strong> Updated the Terminal Workspace paragraph: the Agent Command Center now docks beside the full-screen conversation on wide terminals (tui_workspace, on by default) (rust-v0.174.0).</li>
+          <li><strong>CBP-845 — [Codex] Vertex AI terminal sign-in on by default.</strong> Updated the Vertex AI provider row: terminal sign-in is on by default for Vertex AI and custom gateways — no need to enable <code>gcp_setup_wizard</code>; compatible HTTPS gateways fill the model picker from their <code>/models</code> endpoint (rust-v0.174.0).</li>
+          <li><strong>CBP-846 — [Codex] <code>codex exec</code> approval policy.</strong> Added a Headless Execution paragraph: <code>codex exec</code> honors configured approvals for new chats and inherits the saved approval policy and reviewer when you resume or fork a session (rust-v0.174.0).</li>
+        </ul>
+      </section>
+      <section>
         <h3>v4.1.94 <span class="changelog-date">· 2026-12-04</span></h3>
         <p><strong>Claude Code v2.1.336 updates (CBP-831 to CBP-836).</strong></p>
         <ul>
