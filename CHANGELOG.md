@@ -1,5 +1,14 @@
 ## Changes in This Version
 
+### v4.1.96 — 2026-12-05
+
+**Claude Code v2.1.337 updates (CBP-847 to CBP-850)**
+
+- **CBP-847 — [Claude] Mods API: `overflowY`, `ui.key` chords, `Progress` spinner, clickable Markdown paths, picture cards.** Updated the mods API paragraph: a pane can set `overflowY="scroll"`, `ui.key` accepts previously-unbound chords, a running `Progress` component shows a spinner, file paths in a mod's Markdown are clickable, and a `Button` can hold `Box` and `Image` elements as a picture card (v2.1.337).
+- **CBP-848 — [Claude] `/plugin install <git address>`.** Added a plugin-install bullet: type or paste a `git@`, `https://`, or `owner/repo` address in the terminal to install a plugin straight from it and use it right away, with no marketplace registration step first (v2.1.337).
+- **CBP-849 — [Claude] UI "Run in background" for any running skill.** Updated the `background` frontmatter row: you can now also move an already-running skill to the background from the UI in Desktop, cloud, and Remote Control sessions (not on third-party providers); `background: false` keeps it from being moved there (v2.1.337).
+- **CBP-850 — [Claude] `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR`.** Added an env var row: `claude -p` and SDK runs now end with `is_error: true` and exit code 1 when auto mode couldn't check whether an action needed approval; this var opts back out (v2.1.337).
+
 ### v4.1.95 — 2026-12-04
 
 **Codex CLI rust-v0.173.0 and rust-v0.174.0 updates (CBP-837 to CBP-846)**

@@ -6,6 +6,16 @@
     </header>
     <div class="changelog-body">
       <section>
+        <h3>v4.1.96 <span class="changelog-date">· 2026-12-05</span></h3>
+        <p><strong>Claude Code v2.1.337 updates (CBP-847 to CBP-850).</strong></p>
+        <ul>
+          <li><strong>CBP-847 — [Claude] Mods API: <code>overflowY</code>, <code>ui.key</code> chords, <code>Progress</code> spinner, clickable Markdown paths, picture cards.</strong> Updated the mods API paragraph: a pane can set <code>overflowY="scroll"</code>, <code>ui.key</code> accepts previously-unbound chords, a running <code>Progress</code> component shows a spinner, file paths in a mod's Markdown are clickable, and a <code>Button</code> can hold <code>Box</code> and <code>Image</code> elements as a picture card (v2.1.337).</li>
+          <li><strong>CBP-848 — [Claude] <code>/plugin install &lt;git address&gt;</code>.</strong> Added a plugin-install bullet: type or paste a <code>git@</code>, <code>https://</code>, or <code>owner/repo</code> address in the terminal to install a plugin straight from it and use it right away, with no marketplace registration step first (v2.1.337).</li>
+          <li><strong>CBP-849 — [Claude] UI "Run in background" for any running skill.</strong> Updated the <code>background</code> frontmatter row: you can now also move an already-running skill to the background from the UI in Desktop, cloud, and Remote Control sessions (not on third-party providers); <code>background: false</code> keeps it from being moved there (v2.1.337).</li>
+          <li><strong>CBP-850 — [Claude] <code>CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR</code>.</strong> Added an env var row: <code>claude -p</code> and SDK runs now end with <code>is_error: true</code> and exit code 1 when auto mode couldn't check whether an action needed approval; this var opts back out (v2.1.337).</li>
+        </ul>
+      </section>
+      <section>
         <h3>v4.1.95 <span class="changelog-date">· 2026-12-04</span></h3>
         <p><strong>Codex CLI rust-v0.173.0 and rust-v0.174.0 updates (CBP-837 to CBP-846).</strong> Ten tasks covering Cloud chat from the terminal, improved <code>/diff</code> and <code>/status</code>, hook <code>onFailure</code> blocking, reasoning summaries, and Agent Command Center docking.</p>
         <ul>

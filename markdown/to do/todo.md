@@ -889,3 +889,8 @@
 - [x] `CBP-844` [Codex] Update tui_workspace section — Agent Command Center docks beside conversation (rust-v0.174.0) → [task-cbp-844.md](task-cbp-844.md)
 - [x] `CBP-845` [Codex] Update Vertex AI row — guided setup on by default; HTTPS gateways fill model picker (rust-v0.174.0) → [task-cbp-845.md](task-cbp-845.md)
 - [x] `CBP-846` [Codex] Update `codex exec` approvals — honors configured approvals on new and resumed chats (rust-v0.174.0) → [task-cbp-846.md](task-cbp-846.md)
+
+- [x] `CBP-847` [Claude] Add mods API additions — overflowY, ui.key chords, Progress spinner, clickable Markdown paths, picture cards (v2.1.337) → [task-cbp-847.md](task-cbp-847.md)
+- [x] `CBP-848` [Claude] Add `/plugin install <git address>` bullet (v2.1.337) → [task-cbp-848.md](task-cbp-848.md)
+- [x] `CBP-849` [Claude] Update `background` frontmatter row — UI "Run in background" for any running skill (v2.1.337) → [task-cbp-849.md](task-cbp-849.md)
+- [x] `CBP-850` [Claude] Add `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR` env var row (v2.1.337) → [task-cbp-850.md](task-cbp-850.md)
