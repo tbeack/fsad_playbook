@@ -1,5 +1,15 @@
 ## Changes in This Version
 
+### v4.1.97 — 2026-12-08
+
+**Claude Code v2.1.339 updates (CBP-851 to CBP-855)**
+
+- **CBP-851 — [Claude] Code Mode: Remote Control, `/background`, `/fork`, live output.** Updated the Code Mode paragraph: Remote Control, `/background`, and `/fork` are now available in Code Mode; running commands in a Remote Control session also offer a "View live output" action (v2.1.339).
+- **CBP-852 — [Claude] Mods API: `messages`, `tools`, `from` on `$.model.complete`/`.stream`.** Updated the mods API paragraph: `$.model.complete` and `$.model.stream` now accept `messages`, `tools`, and a `from` option; pass `from` to continue a conversation from its cached prefix (v2.1.339).
+- **CBP-853 — [Claude] Hooks: `built_in` field in MCP server hook input.** Added a note after the MCP observability code block: the MCP server object in hook input now includes a `built_in` boolean; Claude Desktop sets it on its own servers, some of which run commands or control the computer (v2.1.339).
+- **CBP-854 — [Claude] Remote Control: opt-in ask behavior and `disableRemoteControl` change.** Added two bullets to the Remote Control section: Remote Control now asks in the terminal before it turns on by default; and to restore Remote Control where `disableRemoteControl: true` turned it off, remove that key from your settings files (v2.1.339).
+- **CBP-855 — [Claude] Auto mode safety check ending warning.** Appended a note to the auto mode paragraph: sessions that connect to Anthropic directly or through a gateway — and do not get the server-side safety check that replaces it — see a warning that auto mode's built-in safety check is ending; sessions with hooks that edit tool input also receive a notice (v2.1.339).
+
 ### v4.1.96 — 2026-12-05
 
 **Claude Code v2.1.337 updates (CBP-847 to CBP-850)**

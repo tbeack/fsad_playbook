@@ -894,3 +894,8 @@
 - [x] `CBP-848` [Claude] Add `/plugin install <git address>` bullet (v2.1.337) → [task-cbp-848.md](task-cbp-848.md)
 - [x] `CBP-849` [Claude] Update `background` frontmatter row — UI "Run in background" for any running skill (v2.1.337) → [task-cbp-849.md](task-cbp-849.md)
 - [x] `CBP-850` [Claude] Add `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR` env var row (v2.1.337) → [task-cbp-850.md](task-cbp-850.md)
+- [x] `CBP-851` [Claude] Update Code Mode section — Remote Control, /background, /fork, and live output (v2.1.339) → [task-cbp-851.md](task-cbp-851.md)
+- [x] `CBP-852` [Claude] Update Mods API section — messages, tools, from option on $.model.complete/.stream (v2.1.339) → [task-cbp-852.md](task-cbp-852.md)
+- [x] `CBP-853` [Claude] Document built_in field in Hooks section — MCP server hook input (v2.1.339) → [task-cbp-853.md](task-cbp-853.md)
+- [x] `CBP-854` [Claude] Update Remote Control section — opt-in ask and disableRemoteControl behavior change (v2.1.339) → [task-cbp-854.md](task-cbp-854.md)
+- [x] `CBP-855` [Claude] Document auto mode safety check ending warning (v2.1.339) → [task-cbp-855.md](task-cbp-855.md)
