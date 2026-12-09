@@ -6,6 +6,28 @@
     </header>
     <div class="changelog-body">
       <section>
+        <h3>v4.1.98 <span class="changelog-date">· 2026-12-09</span></h3>
+        <p><strong>Claude Code v2.1.340 updates (CBP-856 to CBP-860).</strong></p>
+        <ul>
+          <li><strong>CBP-856 — [Claude] <code>acceptEdits</code> mode: <code>mv</code> ask behavior.</strong> Added a note to the Permission Modes section: as of v2.1.340, <code>acceptEdits</code> mode asks for approval before every <code>mv</code> command; headless, background, and scheduled runs in that mode need a <code>Bash(mv *)</code> allow rule.</li>
+          <li><strong>CBP-857 — [Claude] <code>lockedEffortLevel</code> managed setting.</strong> Added a bullet after <code>maxEffortLevel</code> in Notable settings.json Keys: <code>lockedEffortLevel</code> pins the effort level for all org sessions (users cannot change it), distinct from <code>maxEffortLevel</code> which only caps the maximum (v2.1.340).</li>
+          <li><strong>CBP-858 — [Claude] Auto mode blocks MCP browser/simulator actions.</strong> Appended a note to the auto mode paragraph: auto mode now blocks browser and simulator actions from MCP servers — such as Playwright clicks — when the safety check flags them, even if an allow rule would otherwise permit the action (v2.1.340).</li>
+          <li><strong>CBP-859 — [Claude] 64 KB frontmatter size limit.</strong> Added a note to the Frontmatter Reference section: skills, commands, and agents from a project or plugin do not load when their frontmatter exceeds 64 KB; run <code>/status</code> to find rejected files (v2.1.340).</li>
+          <li><strong>CBP-860 — [Claude] <code>managed.require_loaded_settings</code> Gateway setting.</strong> Added a bullet after <code>requiredMinimumVersion</code>/<code>requiredMaximumVersion</code>: the Gateway refuses requests from Claude Code sessions that have not loaded the organization's managed settings (v2.1.340).</li>
+        </ul>
+      </section>
+      <section>
+        <h3>v4.1.97 <span class="changelog-date">· 2026-12-08</span></h3>
+        <p><strong>Claude Code v2.1.339 updates (CBP-851 to CBP-855).</strong></p>
+        <ul>
+          <li><strong>CBP-851 — [Claude] Code Mode: Remote Control, <code>/background</code>, <code>/fork</code>, live output.</strong> Updated the Code Mode paragraph: Remote Control, <code>/background</code>, and <code>/fork</code> are now available in Code Mode; running commands in a Remote Control session also offer a "View live output" action (v2.1.339).</li>
+          <li><strong>CBP-852 — [Claude] Mods API: <code>messages</code>, <code>tools</code>, <code>from</code> on <code>$.model.complete</code>/<code>.stream</code>.</strong> Updated the mods API paragraph: <code>$.model.complete</code> and <code>$.model.stream</code> now accept <code>messages</code>, <code>tools</code>, and a <code>from</code> option (v2.1.339).</li>
+          <li><strong>CBP-853 — [Claude] Hooks: <code>built_in</code> field in MCP server hook input.</strong> Added a note: the MCP server object in hook input now includes a <code>built_in</code> boolean; Claude Desktop sets it on its own servers, some of which run commands or control the computer (v2.1.339).</li>
+          <li><strong>CBP-854 — [Claude] Remote Control: opt-in ask and <code>disableRemoteControl</code> change.</strong> Added two bullets: Remote Control now asks in the terminal before it turns on; to restore Remote Control where <code>disableRemoteControl: true</code> turned it off, remove that key from your settings files (v2.1.339).</li>
+          <li><strong>CBP-855 — [Claude] Auto mode safety check ending warning.</strong> Appended a note to the auto mode paragraph: sessions that connect to Anthropic directly or through a gateway — and do not get the server-side safety check — see a warning that auto mode's built-in safety check is ending (v2.1.339).</li>
+        </ul>
+      </section>
+      <section>
         <h3>v4.1.96 <span class="changelog-date">· 2026-12-05</span></h3>
         <p><strong>Claude Code v2.1.337 updates (CBP-847 to CBP-850).</strong></p>
         <ul>

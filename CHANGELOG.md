@@ -1,5 +1,15 @@
 ## Changes in This Version
 
+### v4.1.98 — 2026-12-09
+
+**Claude Code v2.1.340 updates (CBP-856 to CBP-860)**
+
+- **CBP-856 — [Claude] `acceptEdits` mode: `mv` ask behavior.** Added a note to the Permission Modes section: as of v2.1.340, `acceptEdits` mode asks for approval before every `mv` command; headless, background, and scheduled runs in that mode need a `Bash(mv *)` allow rule.
+- **CBP-857 — [Claude] `lockedEffortLevel` managed setting.** Added a bullet after `maxEffortLevel` in Notable settings.json Keys: `lockedEffortLevel` pins the effort level for all org sessions (users cannot change it), distinct from `maxEffortLevel` which only caps the maximum (v2.1.340).
+- **CBP-858 — [Claude] Auto mode blocks MCP browser/simulator actions.** Appended a note to the auto mode paragraph: auto mode now blocks browser and simulator actions from MCP servers — such as Playwright clicks — when the safety check flags them, even if an allow rule would otherwise permit the action (v2.1.340).
+- **CBP-859 — [Claude] 64 KB frontmatter size limit.** Added a note to the Frontmatter Reference section: skills, commands, and agents from a project or plugin do not load when their frontmatter exceeds 64 KB; run `/status` to find rejected files (v2.1.340).
+- **CBP-860 — [Claude] `managed.require_loaded_settings` Gateway setting.** Added a bullet after `requiredMinimumVersion`/`requiredMaximumVersion`: the Gateway refuses requests from Claude Code sessions that have not loaded the organization's managed settings (v2.1.340).
+
 ### v4.1.97 — 2026-12-08
 
 **Claude Code v2.1.339 updates (CBP-851 to CBP-855)**

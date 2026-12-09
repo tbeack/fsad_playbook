@@ -899,3 +899,9 @@
 - [x] `CBP-853` [Claude] Document built_in field in Hooks section — MCP server hook input (v2.1.339) → [task-cbp-853.md](task-cbp-853.md)
 - [x] `CBP-854` [Claude] Update Remote Control section — opt-in ask and disableRemoteControl behavior change (v2.1.339) → [task-cbp-854.md](task-cbp-854.md)
 - [x] `CBP-855` [Claude] Document auto mode safety check ending warning (v2.1.339) → [task-cbp-855.md](task-cbp-855.md)
+
+- [x] `CBP-856` [Claude] Update `acceptEdits` mode — `mv` ask behavior and headless allow-rule requirement (v2.1.340) → [task-cbp-856.md](task-cbp-856.md)
+- [x] `CBP-857` [Claude] Add `lockedEffortLevel` to Notable settings.json Keys (v2.1.340) → [task-cbp-857.md](task-cbp-857.md)
+- [x] `CBP-858` [Claude] Update auto mode section — block MCP browser/simulator actions when safety check flags them (v2.1.340) → [task-cbp-858.md](task-cbp-858.md)
+- [x] `CBP-859` [Claude] Add 64 KB frontmatter size limit to Frontmatter Reference section (v2.1.340) → [task-cbp-859.md](task-cbp-859.md)
+- [x] `CBP-860` [Claude] Add `managed.require_loaded_settings` Gateway setting to settings reference (v2.1.340) → [task-cbp-860.md](task-cbp-860.md)
