@@ -1096,6 +1096,7 @@ log_path = pathlib.Path.home() / <span class="str">".codex"</span> / <span class
           <tr><td><code>tools.update_plan.enabled</code></td><td>Enable the model's internal planning tool (tracks/updates its own step-by-step plan during a task — distinct from the <code>/plan</code> slash command). Disabled by default as of rust-v0.152.0.</td><td><code>false</code></td></tr>
           <tr><td><code>tui.auto_recap</code></td><td>Set to <code>false</code> to disable automatic recaps between turns — the manual <code>/recap</code> command remains available regardless of this setting (rust-v0.153.0)</td><td><code>true</code></td></tr>
           <tr><td><code>tui.notification_method</code></td><td>Terminal notification method. Set to <code>"osc777"</code> for OSC 777 notifications; approval notifications include longer command previews and distinguish terminal input from network access requests (rust-v0.168.0)</td><td>—</td></tr>
+          <tr><td><code>tui.max_conversation_width</code></td><td>Limit the width of the conversation and prompt box on wide terminals. Set to a column count (e.g. <code>120</code>) to keep lines readable on ultrawide displays (rust-v0.175.0)</td><td>—</td></tr>
           <tr><td><code>instant_interrupt</code></td><td>Opt-in: new user input immediately steers Codex during model responses or long-running code-mode calls instead of waiting for the current turn to complete (rust-v0.159.0)</td><td><code>false</code></td></tr>
           <tr><td><code>features.cli_daybreak</code></td><td>Daybreak is enabled by default for eligible accounts as of rust-v0.163.0. Eligible accounts need a ChatGPT sign-in, the OpenAI provider, and model/program support. Set <code>features.cli_daybreak=false</code> to opt out. <code>codex exec</code> can also select Daybreak with an OpenAI API key when the server offers access. When disabled, controls and indicators are hidden, <code>/daybreak</code> is unavailable, and automatic Cyber routing is omitted even for saved Daybreak threads (rust-v0.161.0, default-on rust-v0.163.0)</td><td><code>true</code> (eligible accounts)</td></tr>
           <tr><td><code>[otel]</code></td><td>OpenTelemetry export config (exporter, endpoint, metrics)</td><td>—</td></tr>
@@ -1609,13 +1610,17 @@ codex resume --cloud
 <span class="cm"># Start a Cloud chat in a specific environment</span>
 codex --cloud --env &lt;ENV_ID&gt;
 
-<span class="cm"># Manage cloud tasks (web dashboard)</span>
-codex cloud
+<span class="cm"># Run a non-interactive Cloud task from a script (rust-v0.175.0)</span>
+codex exec --cloud "fix all lint errors and run tests"
+
+<span class="cm"># Stream non-interactive Cloud results as JSON</span>
+codex exec --cloud --json "analyze this codebase for security issues"
 
 <span class="cm"># Launch a desktop app version</span>
 codex app</code></pre>
         </div>
         <p style="margin-top:0.75rem; font-size:0.88rem; color:var(--text-secondary);">Cloud execution is useful for long-running tasks, team-shared environments, and when you want to offload compute from your local machine.</p>
+        <p style="margin-top:0.5rem; font-size:0.88rem; color:var(--text-secondary);"><strong>Removed in rust-v0.175.0:</strong> The <code>codex cloud</code> and <code>codex apply</code> commands are removed. Use <code>codex exec --cloud</code> for non-interactive Cloud runs from scripts, or <code>codex --cloud</code> for an interactive Cloud chat.</p>
 
         <h4 style="margin-top:1.5rem; margin-bottom:0.5rem; font-size:1rem;">ChatGPT Mobile App Connection</h4>
         <p style="font-size:0.9rem; color:var(--text-secondary); line-height:1.7;">Since May 2026 you can control a local Codex session from the ChatGPT mobile app (iOS / Android). Useful for monitoring long-running goals, submitting follow-up prompts, or checking progress while away from your desk.</p>
