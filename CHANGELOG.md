@@ -1,5 +1,15 @@
 ## Changes in This Version
 
+### v4.1.99 — 2026-12-10
+
+**Claude Code v2.1.341 and Codex CLI rust-v0.175.0 updates (CBP-861 to CBP-865)**
+
+- **CBP-861 — [Claude] `customHeadersHelper` gateway setting.** Added a bullet to Notable settings.json Keys: `customHeadersHelper` runs a command that adds HTTP headers to model requests, for gateways that need a short-lived token (v2.1.341).
+- **CBP-862 — [Claude] `sandbox.credentials.preset` default change.** Updated the `sandbox.credentials` row: sandboxed commands no longer read saved SSH keys, cloud credentials, and similar login files by default as of v2.1.341; set `sandbox.credentials.preset` to `"none"` to restore access, or use `sandbox.filesystem.allowRead` for a single file.
+- **CBP-863 — [Codex] Removed `codex cloud` and `codex apply`; added `codex exec --cloud`.** Updated the Codex Cloud section: the legacy `codex cloud` and `codex apply` commands are removed; use `codex exec --cloud` for non-interactive Cloud runs from scripts (rust-v0.175.0).
+- **CBP-864 — [Codex] `tui.max_conversation_width` config key.** Added a row to the Codex config table: set this to a column count to limit conversation and prompt-box width on wide terminals (rust-v0.175.0).
+- **CBP-865 — [Claude] `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1`.** Added an env var row: as of v2.1.341 (rolling out), `claude -p` stops before resuming a session that belongs to a different account or API key; set this var or pass `--allow-account-switch` to skip the dialog in CI pipelines (v2.1.341).
+
 ### v4.1.98 — 2026-12-09
 
 **Claude Code v2.1.340 updates (CBP-856 to CBP-860)**

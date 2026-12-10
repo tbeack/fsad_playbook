@@ -905,3 +905,9 @@
 - [x] `CBP-858` [Claude] Update auto mode section — block MCP browser/simulator actions when safety check flags them (v2.1.340) → [task-cbp-858.md](task-cbp-858.md)
 - [x] `CBP-859` [Claude] Add 64 KB frontmatter size limit to Frontmatter Reference section (v2.1.340) → [task-cbp-859.md](task-cbp-859.md)
 - [x] `CBP-860` [Claude] Add `managed.require_loaded_settings` Gateway setting to settings reference (v2.1.340) → [task-cbp-860.md](task-cbp-860.md)
+
+- [x] `CBP-861` [Claude] Add `customHeadersHelper` to Notable settings.json Keys — gateway HTTP header support (v2.1.341) → [task-cbp-861.md](task-cbp-861.md)
+- [x] `CBP-862` [Claude] Update `sandbox.credentials` row — `sandbox.credentials.preset` default change, SSH/cloud logins now hidden (v2.1.341) → [task-cbp-862.md](task-cbp-862.md)
+- [x] `CBP-863` [Codex] Update Cloud section — remove `codex cloud` (removed), add `codex exec --cloud` for non-interactive scripts (rust-v0.175.0) → [task-cbp-863.md](task-cbp-863.md)
+- [x] `CBP-864` [Codex] Add `tui.max_conversation_width` to Codex config reference (rust-v0.175.0) → [task-cbp-864.md](task-cbp-864.md)
+- [x] `CBP-865` [Claude] Add `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` env var — `claude -p` cross-account session behavior (v2.1.341) → [task-cbp-865.md](task-cbp-865.md)

@@ -6,6 +6,17 @@
     </header>
     <div class="changelog-body">
       <section>
+        <h3>v4.1.99 <span class="changelog-date">· 2026-12-10</span></h3>
+        <p><strong>Claude Code v2.1.341 and Codex CLI rust-v0.175.0 updates (CBP-861 to CBP-865).</strong></p>
+        <ul>
+          <li><strong>CBP-861 — [Claude] <code>customHeadersHelper</code> gateway setting.</strong> Added a bullet to Notable settings.json Keys: <code>customHeadersHelper</code> runs a command that adds HTTP headers to model requests, for gateways that need a short-lived token (v2.1.341).</li>
+          <li><strong>CBP-862 — [Claude] <code>sandbox.credentials.preset</code> default change.</strong> Updated the <code>sandbox.credentials</code> row: sandboxed commands no longer read saved SSH keys, cloud credentials, and similar login files by default as of v2.1.341; set <code>sandbox.credentials.preset</code> to <code>"none"</code> to restore access, or use <code>sandbox.filesystem.allowRead</code> for a single file.</li>
+          <li><strong>CBP-863 — [Codex] Removed <code>codex cloud</code> and <code>codex apply</code>; added <code>codex exec --cloud</code>.</strong> Updated the Codex Cloud section: the legacy <code>codex cloud</code> and <code>codex apply</code> commands are removed; use <code>codex exec --cloud</code> for non-interactive Cloud runs from scripts, with optional <code>--json</code> for streaming results (rust-v0.175.0).</li>
+          <li><strong>CBP-864 — [Codex] <code>tui.max_conversation_width</code> config key.</strong> Added a row to the Codex config table: set this to a column count (e.g. <code>120</code>) to limit conversation and prompt-box width on wide terminals (rust-v0.175.0).</li>
+          <li><strong>CBP-865 — [Claude] <code>CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1</code>.</strong> Added an env var row: as of v2.1.341 (rolling out), <code>claude -p</code> stops before resuming a session that belongs to a different account or API key; set this var or pass <code>--allow-account-switch</code> to skip the dialog in CI pipelines that reuse threads across accounts.</li>
+        </ul>
+      </section>
+      <section>
         <h3>v4.1.98 <span class="changelog-date">· 2026-12-09</span></h3>
         <p><strong>Claude Code v2.1.340 updates (CBP-856 to CBP-860).</strong></p>
         <ul>
