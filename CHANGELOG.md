@@ -1,5 +1,33 @@
 ## Changes in This Version
 
+### v4.1.100 — 2026-12-11
+
+**Claude Code v2.1.345 and Codex CLI rust-v0.176.0 to rust-v0.177.1 updates (CBP-866 to CBP-888)**
+
+- **CBP-866 — [Claude] `/release-notes` is now `/changelog`.** Renamed the `/release-notes` row to `/changelog`. It shows what's new since your last update, and you can search it. The old name still works (v2.1.345).
+- **CBP-867 — [Claude] `/login` sign-in options.** Updated the `/login` row: orgs managed in the Enterprise Admin Console can sign in with Workforce Identity (Vertex AI) or Microsoft Entra ID (Foundry) instead of gcloud or az. Workforce Identity admins must register a redirect address ending in `/gateway-sign-in/callback` before people update. `claude login` and `claude logout` now point to `claude auth login` and `claude auth logout` (v2.1.345).
+- **CBP-868 — [Claude] Resume workflows with `p`.** Updated the `/workflows` row: press `p` to resume a workflow that failed or that you stopped. Agents that already finished don't run again (v2.1.345).
+- **CBP-869 — [Claude] New hook input fields.** Tool, permission and Stop hooks now get `model` and `context_window.context_window_size` in their input (v2.1.345).
+- **CBP-870 — [Claude] Background hook failures show up.** Updated the async hooks note: you now see when a background hook fails, and Claude gets the message from an `async` hook that exits with code 2 (v2.1.345).
+- **CBP-871 — [Claude] `sandbox.autoAllowBashIfSandboxed` in auto mode.** Auto mode now checks sandboxed Bash commands like any other command. This setting no longer approves them in auto mode, and an ask rule on all of `Bash` asks for them too (v2.1.345).
+- **CBP-872 — [Claude] Auto mode ignores approvals from skill, command and agent hooks.** Added an auto mode note: approvals from hooks in skills, commands and agents don't count. Hooks in your settings and plugins can still approve (v2.1.345).
+- **CBP-873 — [Claude] `permissions.webFetchAllowRulesSkipAsk`.** Added this managed setting to Notable settings.json Keys. With it, Claude fetches the sites you allow without asking, even when a rule makes it ask about all other sites (v2.1.345).
+- **CBP-874 — [Claude] `sandbox.allowManagedExcludedCommandsOnly`.** Added this managed setting to the sandbox table. With it, only admins can exclude commands from the sandbox (v2.1.345).
+- **CBP-875 — [Claude] Sandbox: invalid managed values apply, runtime on PATH.** Added a sandbox note. Managed `sandbox` settings with an invalid value are no longer ignored, so they can restrict commands or stop startup. `claude doctor` lists most of them. The sandbox also looks for `@anthropic-ai/sandbox-runtime` on your PATH. If Java tools lose network access, reinstall it with `--prefix ~/.npm-global` (v2.1.345).
+- **CBP-876 — [Claude] OpenTelemetry additions.** Added an OTel note: `canonical_model` names a model the same way on every provider, OTel now reports each request's cost and context window size, and a new event fires when a plugin doesn't load (v2.1.345).
+- **CBP-877 — [Claude] Self-hosted runner changes.** Added a list of self-hosted runner changes, several of them breaking: `--base-dir` edit rules, `--hooks-dir` start failures, git wrapper scripts, `GIT_SSL_CAINFO` behind TLS proxies, `--push-outcome-on-release` timing and kept disks, on-demand runner health checks, background hooks that can run twice, and new log lines for alerts. The `--system-prompt-file` row now says that wrapper `--system-prompt` text adds to the server's prompt (v2.1.345).
+- **CBP-878 — [Claude] `claude purge` exit status.** Updated the `claude purge` row: it exits with status 1 and lists what to delete by hand when `~/.claude/projects`, or a project folder in it, is a symlink. On Windows it does the same in a few setups, such as `~/.claude` linked to a network share (v2.1.345).
+- **CBP-879 — [Claude] Plan mode picks its own agents.** Updated the Plan Mode card: Claude now decides whether to use Explore and Plan agents, and suggests plan mode only when the right approach is unclear (v2.1.345).
+- **CBP-880 — [Claude] Shift-click selection.** Added a shortcut row: in fullscreen mode, click where the text starts, then Shift-click where it ends to select it without dragging. It works in terminals that pass Shift-clicks to Claude Code (v2.1.345).
+- **CBP-881 — [Claude] `/fast` usage credits and Remote Control switch.** Updated the `/fast` row: subscribers see a notice that fast mode uses usage credits, at startup when it's on and in `/fast`. Remote Control gets a Fast mode switch in the model menu at claude.ai/code where fast mode is available. It needs Claude Code v2.1.340 or later (v2.1.345).
+- **CBP-882 — [Codex] `codex agents`: archived chats, state kept on switch.** Updated the `codex agents` row: search archived chats from the Agents overview, browse their history, and press `R` to restore one. Archived chats open read-only (rust-v0.176.0). Switching between conversations, side chats and Command Center tasks now keeps live output and editor state (rust-v0.177.0).
+- **CBP-883 — [Codex] Attach several images at once.** Updated the Image attach row: you can paste several image files at once and view images in the transcript pager (rust-v0.176.0).
+- **CBP-884 — [Codex] `config_tools` session settings.** Added a note: with `config_tools` on, you can edit and approve proposed reasoning effort and subagent limits for the current session, or save them as defaults (rust-v0.176.0).
+- **CBP-885 — [Codex] `codex exec --json` events.** `codex exec --json` now reports message phases and subagent creation events (rust-v0.176.0).
+- **CBP-886 — [Codex] `/plugins` in Cloud.** Updated the `/plugins` row: in Cloud, `/plugins` searches your installed ChatGPT plugins, and you can mention them with autocomplete (rust-v0.177.0).
+- **CBP-887 — [Codex] `/vim` counts and new bindings.** Updated the `/vim` row: Vim mode takes counts such as `3w` and `2dd`, and adds the `P`, `X` and `S` bindings (rust-v0.177.0).
+- **CBP-888 — [Codex] OTel through a managed gateway.** Added a note: Codex can export OpenTelemetry signals through your managed gateway with the credentials you already use (rust-v0.177.0).
+
 ### v4.1.99 — 2026-12-10
 
 **Claude Code v2.1.341 and Codex CLI rust-v0.175.0 updates (CBP-861 to CBP-865)**
