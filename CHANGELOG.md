@@ -1,5 +1,21 @@
 ## Changes in This Version
 
+### v4.1.101 — 2026-12-12
+
+**Claude Code v2.1.346 updates (CBP-889 to CBP-899)**
+
+- **CBP-889 — [Claude] `sandbox.allowNewRepositories`.** Added this macOS setting to the sandbox table: with it on, sandboxed commands can clone or create a git repository inside your project (v2.1.346).
+- **CBP-890 — [Claude] Plugin `bin/` check is now a note.** Updated the `bin/` bullet: `claude plugin validate` reports files in a plugin's `bin/` folder as a note instead of a warning, so `--strict` no longer fails validation over it (v2.1.346).
+- **CBP-891 — [Claude] Plugin uninstall may leave secrets behind.** Added a note: `claude plugin uninstall` and `/plugin` now warn when a plugin's saved options or secrets may not have been deleted, with what to do next (v2.1.346).
+- **CBP-892 — [Claude] More on OTel trace spans.** Added a note: spans now carry the request's settings and the names of the tools offered to the model, and get `error.type` more broadly. A failed turn now has the status `error` on its span (v2.1.346).
+- **CBP-893 — [Claude] `OTEL_LOG_SYSTEM_PROMPTS`.** Added this env var to Distributed Traces: it puts your custom and appended system prompts on trace spans in terminal and SDK sessions. Off by default (v2.1.346).
+- **CBP-894 — [Claude] `cc_entrypoint` gateway metadata.** Added a note to Enterprise Configuration: requests through an LLM gateway now carry `cc_entrypoint`, the Claude Code app in use, inside `metadata.user_id`. `CLAUDE_CODE_ATTRIBUTION_HEADER=0` leaves it out (v2.1.346).
+- **CBP-895 — [Claude] Linux sandbox: `bwrap`/`socat` PATH precedence (breaking).** Updated the `sandbox.bwrapPath` and `sandbox.socatPath` rows: the sandbox now starts your system's `bwrap` and `socat` even if others come first on `PATH`; these keys pick a different binary (v2.1.346).
+- **CBP-896 — [Claude] Sandbox keeps Claude Code's own program read-only.** Added a sandbox note: if your project installs Claude Code or the Agent SDK as a dependency, run `npm ci` or update that package outside the sandbox (v2.1.346).
+- **CBP-897 — [Claude] Auto mode checks hook script edits.** Added a note: auto mode now also checks Claude's edits to scripts that your `PreToolUse` and `PermissionRequest` hooks run (v2.1.346).
+- **CBP-898 — [Claude] `claude -p` exit status on a failed prompt build.** Added a note: `claude -p` with text or JSON output now exits with status 1, not 0, when a skill or custom command can't build its prompt (v2.1.346).
+- **CBP-899 — [Claude] Background MCP tool results saved to a file.** Added a note: a backgrounded MCP tool's result over 50,000 characters is now saved to a file instead of staying in context; a tool can raise this with `anthropic/maxResultSizeChars` (v2.1.346).
+
 ### v4.1.100 — 2026-12-11
 
 **Claude Code v2.1.345 and Codex CLI rust-v0.176.0 to rust-v0.177.1 updates (CBP-866 to CBP-888)**
