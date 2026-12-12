@@ -55,7 +55,7 @@ Output: `dist/fsad-playbook.html` — a single file that works offline and can b
 
 | Field | Value |
 |-------|-------|
-| **Current version** | v4.1.101 |
+| **Current version** | v4.1.102 |
 | **Date updated** | 2026-12-12 |
 | **File** | `dist/fsad-playbook.html` (built from `src/`) |
 
