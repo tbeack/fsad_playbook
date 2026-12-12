@@ -1,5 +1,13 @@
 ## Changes in This Version
 
+### v4.1.102 — 2026-12-12
+
+**Codex CLI rust-v0.177.3 updates (CBP-900 to CBP-902)**
+
+- **CBP-900 — [Codex] GPT-6.3 Astra is the new default model.** Added `gpt-6.3-astra` to the OpenAI row. It's now the default model in the bundled catalog (rust-v0.177.3).
+- **CBP-901 — [Codex] GPT-6.3 Astra on Amazon Bedrock.** Added it to the Bedrock row and the Amazon Bedrock section. Bedrock Runtime gets global and US cross-region profiles for it (rust-v0.177.3).
+- **CBP-902 — [Codex] GPT-6.3 Astra on Vertex AI.** Added it to the Google Cloud Vertex AI row. Codex hides Fast mode on Vertex AI, since Vertex AI doesn't support it (rust-v0.177.3).
+
 ### v4.1.101 — 2026-12-12
 
 **Claude Code v2.1.346 updates (CBP-889 to CBP-899)**

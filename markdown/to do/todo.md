@@ -947,3 +947,7 @@
 - [x] `CBP-897` [Claude] Add auto mode note — checks edits to PreToolUse/PermissionRequest hook scripts (v2.1.346) → [task-cbp-897.md](completed/task-cbp-897.md)
 - [x] `CBP-898` [Claude] Add `claude -p` exit-status-1 note for failed skill/custom-command prompt builds (v2.1.346) → [task-cbp-898.md](completed/task-cbp-898.md)
 - [x] `CBP-899` [Claude] Add background MCP tool result file-save note; `anthropic/maxResultSizeChars` (v2.1.346) → [task-cbp-899.md](completed/task-cbp-899.md)
+
+- [x] `CBP-900` [Codex] Add GPT-6.3 Astra as the bundled default model (rust-v0.177.3) → [task-cbp-900.md](completed/task-cbp-900.md)
+- [x] `CBP-901` [Codex] Add GPT-6.3 Astra to Amazon Bedrock (rust-v0.177.3) → [task-cbp-901.md](completed/task-cbp-901.md)
+- [x] `CBP-902` [Codex] Add GPT-6.3 Astra to Vertex AI; note Fast mode is hidden there (rust-v0.177.3) → [task-cbp-902.md](completed/task-cbp-902.md)
