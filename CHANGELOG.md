@@ -1,5 +1,19 @@
 ## Changes in This Version
 
+### v4.1.103 — 2026-12-15
+
+**Claude Code v2.1.347 updates (CBP-903 to CBP-911)**
+
+- **CBP-903 — [Claude] `/desktop` for API key and Console accounts.** Updated the `/desktop` row: it and the new `claude --desktop` flag now work for people signed in with an API key or a Console account, not just Claude app accounts. `/desktop` asks before it copies your session to Claude Desktop (v2.1.347).
+- **CBP-904 — [Claude] Prompt to allow a blocked action.** Added a note: when auto mode stops without permission to act, Claude Code now shows a prompt to allow it. In the terminal, `Ctrl+X` then `Y` always allows it, `Ctrl+X` then `O` allows it once (v2.1.347).
+- **CBP-905 — [Claude] Hard refusal on dangerous `rm` targets.** Updated the sandbox/`rm` safety note: macOS, Linux, and WSL now refuse outright to `rm` your home folder, the whole disk, or a top-level system folder, even from inside a script. Not on self-hosted runners or with a temporary config folder (v2.1.347).
+- **CBP-906 — [Claude] `/logout` names un-revoked MCP logins.** Updated the `/logout` row: it and `claude auth logout` now name any MCP server logins they couldn't revoke, instead of leaving a stale server-side session unmentioned (v2.1.347).
+- **CBP-907 — [Claude] Plugin marketplace removal can leave secrets behind.** Added a note: removing a plugin marketplace, or running `claude plugin prune`, now warns when it can't delete a dropped plugin's saved options or secrets, the same way plugin uninstall already does (v2.1.347).
+- **CBP-908 — [Claude] Skills from MCP servers (beta).** Added a note to the `/mcp` row: Claude Code can load skills directly from an MCP server on Bedrock, Vertex, Foundry, and other clouds (not in `claude -p`), once an admin sets `disableDirectMcpSkills` to `false` in managed settings (v2.1.347).
+- **CBP-909 — [Claude] MCP tasks reach forks and more apps.** Updated the `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS` row: backgrounded MCP tool calls (MCP tasks) now also work in forks, in subagents in VS Code and Claude Desktop, and in both apps on Bedrock, Vertex, and Foundry. `CLAUDE_CODE_DISABLE_MCP_TASKS=1` turns them off (v2.1.347).
+- **CBP-910 — [Claude] OTel HTTP retries, IPv6, basic auth.** Added a note: OpenTelemetry exports over HTTP now retry when the collector can't be reached, and `OTEL_EXPORTER_OTLP_ENDPOINT` accepts IPv6 addresses and a `user:password@` prefix (v2.1.347).
+- **CBP-911 — [Claude] Device-management sign-in and expiry warnings.** Updated the `/login` row: organizations can set up company sign-in through device management with `inferenceIdpOidc` and `ANTHROPIC_BASE_URL` in managed settings, with no `apiKeyHelper` script needed. Claude Code also warns in the last 7 days before an Enterprise Admin Console sign-in expires, including in `claude auth status` (v2.1.347).
+
 ### v4.1.102 — 2026-12-12
 
 **Codex CLI rust-v0.177.3 updates (CBP-900 to CBP-902)**
