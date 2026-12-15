@@ -951,3 +951,13 @@
 - [x] `CBP-900` [Codex] Add GPT-6.3 Astra as the bundled default model (rust-v0.177.3) → [task-cbp-900.md](completed/task-cbp-900.md)
 - [x] `CBP-901` [Codex] Add GPT-6.3 Astra to Amazon Bedrock (rust-v0.177.3) → [task-cbp-901.md](completed/task-cbp-901.md)
 - [x] `CBP-902` [Codex] Add GPT-6.3 Astra to Vertex AI; note Fast mode is hidden there (rust-v0.177.3) → [task-cbp-902.md](completed/task-cbp-902.md)
+
+- [x] `CBP-903` [Claude] Update `/desktop` row — API key/Console accounts, asks before copying session (v2.1.347) → [task-cbp-903.md](completed/task-cbp-903.md)
+- [x] `CBP-904` [Claude] Add auto mode blocked-action prompt note — `ctrl+x y` / `ctrl+x o` (v2.1.347) → [task-cbp-904.md](completed/task-cbp-904.md)
+- [x] `CBP-905` [Claude] Add hard `rm` refusal note — home folder/disk/top-level folder, even in scripts (v2.1.347) → [task-cbp-905.md](completed/task-cbp-905.md)
+- [x] `CBP-906` [Claude] Update `/logout` row — names un-revoked MCP server logins (v2.1.347) → [task-cbp-906.md](completed/task-cbp-906.md)
+- [x] `CBP-907` [Claude] Add plugin marketplace removal / `claude plugin prune` secrets warning (v2.1.347) → [task-cbp-907.md](completed/task-cbp-907.md)
+- [x] `CBP-908` [Claude] Add skills-from-MCP-servers (beta) note to `/mcp` row; `disableDirectMcpSkills` (v2.1.347) → [task-cbp-908.md](completed/task-cbp-908.md)
+- [x] `CBP-909` [Claude] Update `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS` row — MCP tasks in forks/subagents, more clouds; `CLAUDE_CODE_DISABLE_MCP_TASKS` (v2.1.347) → [task-cbp-909.md](completed/task-cbp-909.md)
+- [x] `CBP-910` [Claude] Add OTel HTTP retry/IPv6/basic-auth note (v2.1.347) → [task-cbp-910.md](completed/task-cbp-910.md)
+- [x] `CBP-911` [Claude] Update `/login` row — device-management sign-in, Enterprise Admin Console expiry warning (v2.1.347) → [task-cbp-911.md](completed/task-cbp-911.md)
