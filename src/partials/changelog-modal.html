@@ -6,6 +6,21 @@
     </header>
     <div class="changelog-body">
       <section>
+        <h3>v4.1.105 <span class="changelog-date">· 2026-12-16</span></h3>
+        <p><strong>Codex CLI rust-v0.178.0 updates (CBP-920 to CBP-928).</strong></p>
+        <ul>
+          <li><strong>CBP-920 — [Codex] GPT-6.3 Astra is the default for new chats.</strong> Updated the OpenAI provider row: eligible consumer and business accounts with no model configured now start new chats on GPT-6.3 Astra. <strong>Try in this thread</strong> switches models without changing your saved default (rust-v0.178.0).</li>
+          <li><strong>CBP-921 — [Codex] New <code>/persistent</code> command.</strong> Added a <code>/persistent</code> row: it turns Persistent mode on or off in supported chats, and <code>Tab</code> steers the current turn, even while it sleeps (rust-v0.178.0).</li>
+          <li><strong>CBP-922 — [Codex] Run <code>/goal</code> on its own.</strong> Updated the <code>/goal</code> row and the goals note in Workflows: in supported chats you can run <code>/goal</code> by itself, then send your task (rust-v0.178.0).</li>
+          <li><strong>CBP-923 — [Codex] Custom MCP footer from <code>/statusline</code>.</strong> Updated the <code>/statusline</code> row: in local chats you can pick a custom MCP footer without an experimental setting or a restart (rust-v0.178.0).</li>
+          <li><strong>CBP-924 — [Codex] <code>/status</code> shows monthly spending.</strong> Updated the <code>/status</code> row: it shows monthly spending for supported providers and gateways, and Codex warns you at 70% and 85% of your spending limit (rust-v0.178.0).</li>
+          <li><strong>CBP-925 — [Codex] Fuller <code>codex exec --json</code> output.</strong> Added a CI/CD note: <code>codex exec --json</code> now reports the tool calls, hook prompts and subagent activity it used to leave out. It also labels warnings, so scripts can tell them apart from errors (rust-v0.178.0).</li>
+          <li><strong>CBP-926 — [Codex] <code>codex exec resume</code> and <code>fork</code> keep model settings.</strong> Added a CI/CD note: both commands keep the saved model, provider and reasoning effort unless you override them. They also add piped input to the end of an explicit prompt (rust-v0.178.0).</li>
+          <li><strong>CBP-927 — [Codex] <code>codex exec</code> waits for active goals.</strong> Added a CI/CD note: when a goal is active, <code>codex exec</code> waits for the goal's follow-up turns before it returns the final answer (rust-v0.178.0).</li>
+          <li><strong>CBP-928 — [Codex] Cloud chats on Windows and a <code>$</code> skill picker.</strong> Updated the Codex Cloud section: Windows users can open Cloud chats through the experimental <code>/agents</code> integration. In a Cloud chat, type <code>$</code> to pick uploaded skills, built-in ChatGPT skills or skills from installed plugins (rust-v0.178.0).</li>
+        </ul>
+      </section>
+      <section>
         <h3>v4.1.104 <span class="changelog-date">· 2026-12-16</span></h3>
         <p><strong>Claude Code v2.1.348 updates (CBP-912 to CBP-919).</strong></p>
         <ul>
