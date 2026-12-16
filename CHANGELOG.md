@@ -1,5 +1,18 @@
 ## Changes in This Version
 
+### v4.1.104 — 2026-12-16
+
+**Claude Code v2.1.348 updates (CBP-912 to CBP-919)**
+
+- **CBP-912 — [Claude] `/code-review` hides minor findings by default.** Updated the `/code-review` row: in the terminal and cloud, on Opus 5.5 and on Fable below max effort, it now looks for missed bugs and hides minor findings; `--include-nits` or `--include-pre-existing` shows them (v2.1.348).
+- **CBP-913 — [Claude] Windows home-folder `rm` refusal (narrower scope).** Updated the sandbox/`rm` safety note: Windows now refuses an `rm` of your home folder typed directly into a Git Bash command, but not one inside a script, `bash -c`, or PowerShell (v2.1.348).
+- **CBP-914 — [Claude] Blocked-command prompt can allow pipes/`&&` for the session.** Updated the auto mode blocked-action note: the allow prompt can now always-allow a blocked command that uses pipes or `&&` for the rest of the session, not just once (v2.1.348).
+- **CBP-915 — [Claude] `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`.** Added this env var to the hardening table: with it set, `claude -p` restores a damaged `~/.claude.json` from its newest good backup instead of exiting (v2.1.348).
+- **CBP-916 — [Claude] `MEMORY.md` is no longer a strict instruction.** Updated the auto-memory anti-pattern note: `MEMORY.md` is now weighed like a preference rather than an instruction Claude must follow exactly — put rules Claude must always obey in `CLAUDE.md` (v2.1.348).
+- **CBP-917 — [Claude] OTel now names third-party plugins/skills by default.** Updated the Opt-in Detail Levels note: cost/token/API request data now names third-party plugins and their skills by default when signed in to Claude; set `OTEL_LOG_TOOL_DETAILS=0` to keep those names out (v2.1.348).
+- **CBP-918 — [Claude] `UserPromptSubmit` hook gets `attachments`.** Updated the hook events table: `UserPromptSubmit` input now includes `attachments` — the images and documents sent with the prompt, with a file path for each image (v2.1.348).
+- **CBP-919 — [Claude] Fullscreen shortcuts: select-from-cursor and open-link.** Added two keyboard shortcuts: `Shift+Left` at an empty prompt shows a cursor to select text from, and `Ctrl+]` opens the link under it (v2.1.348).
+
 ### v4.1.103 — 2026-12-15
 
 **Claude Code v2.1.347 updates (CBP-903 to CBP-911)**
