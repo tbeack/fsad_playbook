@@ -961,3 +961,12 @@
 - [x] `CBP-909` [Claude] Update `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS` row — MCP tasks in forks/subagents, more clouds; `CLAUDE_CODE_DISABLE_MCP_TASKS` (v2.1.347) → [task-cbp-909.md](completed/task-cbp-909.md)
 - [x] `CBP-910` [Claude] Add OTel HTTP retry/IPv6/basic-auth note (v2.1.347) → [task-cbp-910.md](completed/task-cbp-910.md)
 - [x] `CBP-911` [Claude] Update `/login` row — device-management sign-in, Enterprise Admin Console expiry warning (v2.1.347) → [task-cbp-911.md](completed/task-cbp-911.md)
+
+- [x] `CBP-912` [Claude] Update `/code-review` row — hides minor findings by default on Opus 5.5/Fable below max (v2.1.348) → [task-cbp-912.md](completed/task-cbp-912.md)
+- [x] `CBP-913` [Claude] Add Windows-specific `rm` home-folder refusal scope note (v2.1.348) → [task-cbp-913.md](completed/task-cbp-913.md)
+- [x] `CBP-914` [Claude] Add auto mode blocked-command prompt note — pipes/`&&` allow-for-session (v2.1.348) → [task-cbp-914.md](completed/task-cbp-914.md)
+- [x] `CBP-915` [Claude] Add `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` env var (v2.1.348) → [task-cbp-915.md](completed/task-cbp-915.md)
+- [x] `CBP-916` [Claude] Note auto memory change — `MEMORY.md` no longer a strict instruction (v2.1.348) → [task-cbp-916.md](completed/task-cbp-916.md)
+- [x] `CBP-917` [Claude] Add OTel third-party plugin/skill naming default + opt-out (v2.1.348) → [task-cbp-917.md](completed/task-cbp-917.md)
+- [x] `CBP-918` [Claude] Add `UserPromptSubmit` hook `attachments` field (v2.1.348) → [task-cbp-918.md](completed/task-cbp-918.md)
+- [x] `CBP-919` [Claude] Add fullscreen keyboard shortcuts — select-from-cursor and open-link (v2.1.348) → [task-cbp-919.md](completed/task-cbp-919.md)

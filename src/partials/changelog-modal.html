@@ -6,6 +6,20 @@
     </header>
     <div class="changelog-body">
       <section>
+        <h3>v4.1.104 <span class="changelog-date">· 2026-12-16</span></h3>
+        <p><strong>Claude Code v2.1.348 updates (CBP-912 to CBP-919).</strong></p>
+        <ul>
+          <li><strong>CBP-912 — [Claude] <code>/code-review</code> hides minor findings by default.</strong> Updated the <code>/code-review</code> row: in the terminal and cloud, on Opus 5.5 and on Fable below max effort, it now looks for missed bugs and hides minor findings; <code>--include-nits</code> or <code>--include-pre-existing</code> shows them (v2.1.348).</li>
+          <li><strong>CBP-913 — [Claude] Windows home-folder <code>rm</code> refusal (narrower scope).</strong> Updated the sandbox/<code>rm</code> safety note: Windows now refuses an <code>rm</code> of your home folder typed directly into a Git Bash command, but not one inside a script, <code>bash -c</code>, or PowerShell (v2.1.348).</li>
+          <li><strong>CBP-914 — [Claude] Blocked-command prompt can allow pipes/<code>&amp;&amp;</code> for the session.</strong> Updated the auto mode blocked-action note: the allow prompt can now always-allow a blocked command that uses pipes or <code>&amp;&amp;</code> for the rest of the session, not just once (v2.1.348).</li>
+          <li><strong>CBP-915 — [Claude] <code>CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP</code>.</strong> Added this env var to the hardening table: with it set, <code>claude -p</code> restores a damaged <code>~/.claude.json</code> from its newest good backup instead of exiting (v2.1.348).</li>
+          <li><strong>CBP-916 — [Claude] <code>MEMORY.md</code> is no longer a strict instruction.</strong> Updated the auto-memory anti-pattern note: <code>MEMORY.md</code> is now weighed like a preference rather than an instruction Claude must follow exactly — put rules Claude must always obey in <code>CLAUDE.md</code> (v2.1.348).</li>
+          <li><strong>CBP-917 — [Claude] OTel now names third-party plugins/skills by default.</strong> Updated the Opt-in Detail Levels note: cost/token/API request data now names third-party plugins and their skills by default when signed in to Claude; set <code>OTEL_LOG_TOOL_DETAILS=0</code> to keep those names out (v2.1.348).</li>
+          <li><strong>CBP-918 — [Claude] <code>UserPromptSubmit</code> hook gets <code>attachments</code>.</strong> Updated the hook events table: <code>UserPromptSubmit</code> input now includes <code>attachments</code> — the images and documents sent with the prompt, with a file path for each image (v2.1.348).</li>
+          <li><strong>CBP-919 — [Claude] Fullscreen shortcuts: select-from-cursor and open-link.</strong> Added two keyboard shortcuts: <code>Shift+Left</code> at an empty prompt shows a cursor to select text from, and <code>Ctrl+]</code> opens the link under it (v2.1.348).</li>
+        </ul>
+      </section>
+      <section>
         <h3>v4.1.103 <span class="changelog-date">· 2026-12-15</span></h3>
         <p><strong>Claude Code v2.1.347 updates (CBP-903 to CBP-911).</strong></p>
         <ul>
