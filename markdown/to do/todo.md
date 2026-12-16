@@ -970,3 +970,13 @@
 - [x] `CBP-917` [Claude] Add OTel third-party plugin/skill naming default + opt-out (v2.1.348) → [task-cbp-917.md](completed/task-cbp-917.md)
 - [x] `CBP-918` [Claude] Add `UserPromptSubmit` hook `attachments` field (v2.1.348) → [task-cbp-918.md](completed/task-cbp-918.md)
 - [x] `CBP-919` [Claude] Add fullscreen keyboard shortcuts — select-from-cursor and open-link (v2.1.348) → [task-cbp-919.md](completed/task-cbp-919.md)
+
+- [x] `CBP-920` [Codex] Update OpenAI row: GPT-6.3 Astra default for new chats on eligible accounts; Try in this thread (rust-v0.178.0) → [task-cbp-920.md](completed/task-cbp-920.md)
+- [x] `CBP-921` [Codex] Add `/persistent` row: Persistent mode toggle; Tab steers the current turn (rust-v0.178.0) → [task-cbp-921.md](completed/task-cbp-921.md)
+- [x] `CBP-922` [Codex] Update `/goal` row and /goal Workflows: run `/goal` on its own, then send the task (rust-v0.178.0) → [task-cbp-922.md](completed/task-cbp-922.md)
+- [x] `CBP-923` [Codex] Update `/statusline` row: custom MCP footer in local chats (rust-v0.178.0) → [task-cbp-923.md](completed/task-cbp-923.md)
+- [x] `CBP-924` [Codex] Update `/status` row: monthly spending and 70%/85% spend-limit warnings (rust-v0.178.0) → [task-cbp-924.md](completed/task-cbp-924.md)
+- [x] `CBP-925` [Codex] Add `codex exec --json` note: tool calls, hook prompts, subagent activity, warning labels (rust-v0.178.0) → [task-cbp-925.md](completed/task-cbp-925.md)
+- [x] `CBP-926` [Codex] Add `codex exec resume`/`fork` note: saved model settings kept; piped input appended (rust-v0.178.0) → [task-cbp-926.md](completed/task-cbp-926.md)
+- [x] `CBP-927` [Codex] Add `codex exec` goal note: waits for an active goal's follow-up turns (rust-v0.178.0) → [task-cbp-927.md](completed/task-cbp-927.md)
+- [x] `CBP-928` [Codex] Add Windows `/agents` Cloud chats and `$` skill picker to Codex Cloud (rust-v0.178.0) → [task-cbp-928.md](completed/task-cbp-928.md)

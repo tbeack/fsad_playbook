@@ -1,5 +1,19 @@
 ## Changes in This Version
 
+### v4.1.105 — 2026-12-16
+
+**Codex CLI rust-v0.178.0 updates (CBP-920 to CBP-928)**
+
+- **CBP-920 — [Codex] GPT-6.3 Astra is the default for new chats.** Updated the OpenAI provider row: eligible consumer and business accounts with no model configured now start new chats on GPT-6.3 Astra. **Try in this thread** switches models without changing your saved default (rust-v0.178.0).
+- **CBP-921 — [Codex] New `/persistent` command.** Added a `/persistent` row: it turns Persistent mode on or off in supported chats, and `Tab` steers the current turn, even while it sleeps (rust-v0.178.0).
+- **CBP-922 — [Codex] Run `/goal` on its own.** Updated the `/goal` row and the goals note in Workflows: in supported chats you can run `/goal` by itself, then send your task (rust-v0.178.0).
+- **CBP-923 — [Codex] Custom MCP footer from `/statusline`.** Updated the `/statusline` row: in local chats you can pick a custom MCP footer without an experimental setting or a restart (rust-v0.178.0).
+- **CBP-924 — [Codex] `/status` shows monthly spending.** Updated the `/status` row: it shows monthly spending for supported providers and gateways, and Codex warns you at 70% and 85% of your spending limit (rust-v0.178.0).
+- **CBP-925 — [Codex] Fuller `codex exec --json` output.** Added a CI/CD note: `codex exec --json` now reports the tool calls, hook prompts and subagent activity it used to leave out. It also labels warnings, so scripts can tell them apart from errors (rust-v0.178.0).
+- **CBP-926 — [Codex] `codex exec resume` and `fork` keep model settings.** Added a CI/CD note: both commands keep the saved model, provider and reasoning effort unless you override them. They also add piped input to the end of an explicit prompt (rust-v0.178.0).
+- **CBP-927 — [Codex] `codex exec` waits for active goals.** Added a CI/CD note: when a goal is active, `codex exec` waits for the goal's follow-up turns before it returns the final answer (rust-v0.178.0).
+- **CBP-928 — [Codex] Cloud chats on Windows and a `$` skill picker.** Updated the Codex Cloud section: Windows users can open Cloud chats through the experimental `/agents` integration. In a Cloud chat, type `$` to pick uploaded skills, built-in ChatGPT skills or skills from installed plugins (rust-v0.178.0).
+
 ### v4.1.104 — 2026-12-16
 
 **Claude Code v2.1.348 updates (CBP-912 to CBP-919)**
