@@ -6,6 +6,23 @@
     </header>
     <div class="changelog-body">
       <section>
+        <h3>v4.1.106 <span class="changelog-date">· 2026-12-17</span></h3>
+        <p><strong>Claude Code v2.1.349 updates (CBP-929 to CBP-938).</strong></p>
+        <ul>
+          <li><strong>CBP-929 — [Claude] Default subagent concurrency raised to 64.</strong> Updated the <code>CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS</code> row: the default is now <code>64</code>, or <code>32</code> on a machine with 4 GB of memory or less, up from <code>20</code> (v2.1.349).</li>
+          <li><strong>CBP-930 — [Claude] <code>CLAUDE_CODE_WEB_SEARCH_MODEL</code>.</strong> Added this env var to the hardening table: it chooses the model that runs web searches and summarizes the results (v2.1.349).</li>
+          <li><strong>CBP-931 — [Claude] Subscribe to MCP server events (beta).</strong> Updated the <code>/mcp</code> row: Claude Code can now subscribe to events an MCP server sends during a session, not just respond to tool calls — opt-in beta on Pro, Max, and Ultra (v2.1.349).</li>
+          <li><strong>CBP-932 — [Claude] Sign-in prompt for MCP/connector auth mid-call.</strong> Updated the <code>/mcp</code> row: an MCP server or claude.ai connector that asks for authentication during a tool call now shows a sign-in prompt at once instead of the call failing silently (v2.1.349).</li>
+          <li><strong>CBP-933 — [Claude] New built-in mod: Claude Platform.</strong> Added a row to the Built-in Mods table: it searches the Claude API docs as you build, on Pro, Max, and Ultra in interactive terminal sessions; turn it off in <code>/plugin</code> (v2.1.349).</li>
+          <li><strong>CBP-934 — [Claude] <code>git status</code>/<code>diff</code>/<code>log</code> ask first outside auto mode.</strong> Updated the auto mode callout: these commands now ask first outside auto mode; in auto mode they still run without asking, but only inside a trusted folder (v2.1.349).</li>
+          <li><strong>CBP-935 — [Claude] Sandbox network prompt moves after the turn.</strong> Updated the <code>sandbox.network.allowedDomains</code> row: a command to a site you haven't allowed now fails at once, and a card asks about it after the turn — <code>Ctrl+X</code> <code>O</code> allows it for the session, <code>Ctrl+X</code> <code>Y</code> allows it always (v2.1.349).</li>
+          <li><strong>CBP-936 — [Claude] Auto mode re-asks about a subagent's blocked command.</strong> Updated the auto mode callout: it now asks about a command it blocked in a subagent once that subagent has finished, instead of leaving the block unresolved (v2.1.349).</li>
+          <li><strong>CBP-937 — [Claude] Background commands can keep waiting past the 2-hour limit.</strong> Updated the Monitor tool note: in cloud, <code>-p</code>, and Agent SDK sessions, Claude can keep waiting for a long background job at its two-hour limit, or resume it later (v2.1.349).</li>
+          <li><strong>CBP-938 — [Claude] Memory-pressure-stopped background commands can restart.</strong> Updated the <code>CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP</code> row: Claude can now restart a background command stopped for low memory to keep waiting or resume the job (v2.1.349).</li>
+        </ul>
+      </section>
+
+      <section>
         <h3>v4.1.105 <span class="changelog-date">· 2026-12-16</span></h3>
         <p><strong>Codex CLI rust-v0.178.0 updates (CBP-920 to CBP-928).</strong></p>
         <ul>
