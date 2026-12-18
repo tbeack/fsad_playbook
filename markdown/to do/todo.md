@@ -991,3 +991,12 @@
 - [x] `CBP-936` [Claude] Add auto mode note: re-asks about a subagent's blocked command once it finishes (v2.1.349) → [task-cbp-936.md](completed/task-cbp-936.md)
 - [x] `CBP-937` [Claude] Add Monitor/background note: can keep waiting or resume past the 2-hour limit in cloud/`-p`/SDK sessions (v2.1.349) → [task-cbp-937.md](completed/task-cbp-937.md)
 - [x] `CBP-938` [Claude] Update `CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP` row: Claude can restart a memory-pressure-stopped background command (v2.1.349) → [task-cbp-938.md](completed/task-cbp-938.md)
+
+- [x] `CBP-939` [Claude] Update `/code-review` row: `--stack` reviews a branch and its stack, grouped by branch (v2.1.352) → [task-cbp-939.md](completed/task-cbp-939.md)
+- [x] `CBP-940` [Claude] Update `Tool(param:value)` note: deny/ask rules can target one parameter of an MCP tool (v2.1.352) → [task-cbp-940.md](completed/task-cbp-940.md)
+- [x] `CBP-941` [Claude] Add `sandbox.network.allowLocalPorts` setting row (macOS only) (v2.1.352) → [task-cbp-941.md](completed/task-cbp-941.md)
+- [x] `CBP-942` [Claude] Update `/fast` row: fast mode on Claude Models on Google Cloud for Opus 5.5/Fable (v2.1.352) → [task-cbp-942.md](completed/task-cbp-942.md)
+- [x] `CBP-943` [Claude] Add `OTEL_LOG_TOOL_NAMES` to Opt-in Detail Levels callout (v2.1.352) → [task-cbp-943.md](completed/task-cbp-943.md)
+- [x] `CBP-944` [Claude] Add `pluginRedirects` managed setting row to Turn mods off table (v2.1.352) → [task-cbp-944.md](completed/task-cbp-944.md)
+- [x] `CBP-945` [Claude] Update `/diff` row: per-repository tabs, multi-repo folders (v2.1.352) → [task-cbp-945.md](completed/task-cbp-945.md)
+- [x] `CBP-946` [Claude] Add `/claude-api` Rust SDK row (v2.1.352) → [task-cbp-946.md](completed/task-cbp-946.md)

@@ -1,5 +1,18 @@
 ## Changes in This Version
 
+### v4.1.107 — 2026-12-18
+
+**Claude Code v2.1.352 updates (CBP-939 to CBP-946)**
+
+- **CBP-939 — [Claude] `/code-review --stack`.** Updated the `/code-review` row: `--stack` reviews a branch and the branches it's stacked on in one run, with findings grouped by branch; with `--comment`, each finding goes to its own branch's pull request (v2.1.352).
+- **CBP-940 — [Claude] Deny/ask rules on one MCP tool parameter.** Updated the `Tool(param:value)` note: deny and ask rules can now target one parameter of an MCP tool, such as `mcp__github__create_pull_request(repo:acme*)` (v2.1.352).
+- **CBP-941 — [Claude] `sandbox.network.allowLocalPorts`.** Added this setting to the sandbox network table (macOS only): lets sandboxed commands connect to specific localhost ports, such as a local dev server or database (v2.1.352).
+- **CBP-942 — [Claude] Fast mode on Claude Models on Google Cloud.** Updated the `/fast` row: fast mode is now available there for Opus 5.5 and the newest Fable, except in Claude Desktop, falling back to standard speed if refused (v2.1.352).
+- **CBP-943 — [Claude] `OTEL_LOG_TOOL_NAMES`.** Added this env var to the Opt-in Detail Levels callout: logs MCP, skill, and plugin names — without tool inputs — on the tool, `skill_activated`, and `plugin_loaded` events (v2.1.352).
+- **CBP-944 — [Claude] `pluginRedirects` managed setting.** Added a row to the Turn mods off table: administrators can move everyone from a plugin to a vetted copy in a marketplace they manage, keeping its enabled state and non-secret options (v2.1.352).
+- **CBP-945 — [Claude] `/diff` repository tabs.** Updated the `/diff` row: shows a tab per repository in your session — including one added with `/add-dir` — and works in sessions started in a folder holding several repositories (v2.1.352).
+- **CBP-946 — [Claude] Rust support in `/claude-api`.** Added a row to the `/claude-api` skill table: in Rust projects, the skill now reaches for the Anthropic SDK for Rust instead of suggesting cURL (v2.1.352).
+
 ### v4.1.106 — 2026-12-17
 
 **Claude Code v2.1.349 updates (CBP-929 to CBP-938)**
