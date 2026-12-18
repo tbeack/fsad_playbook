@@ -1000,3 +1000,10 @@
 - [x] `CBP-944` [Claude] Add `pluginRedirects` managed setting row to Turn mods off table (v2.1.352) → [task-cbp-944.md](completed/task-cbp-944.md)
 - [x] `CBP-945` [Claude] Update `/diff` row: per-repository tabs, multi-repo folders (v2.1.352) → [task-cbp-945.md](completed/task-cbp-945.md)
 - [x] `CBP-946` [Claude] Add `/claude-api` Rust SDK row (v2.1.352) → [task-cbp-946.md](completed/task-cbp-946.md)
+
+- [x] `CBP-947` [Codex] Add `Ctrl+X` `o` Conversation only shortcut row (rust-v0.179.0) → [task-cbp-947.md](task-cbp-947.md)
+- [x] `CBP-948` [Codex] Update `/tui` row: transcript select mode Vim copy motions, `Enter` opens links, expand grouped commands (rust-v0.179.0) → [task-cbp-948.md](task-cbp-948.md)
+- [x] `CBP-949` [Codex] Update `/mcp login` row: MCP server name autocomplete (rust-v0.179.0) → [task-cbp-949.md](task-cbp-949.md)
+- [x] `CBP-950` [Codex] Update `codex agents` row: pin Cloud tasks in the Agents overview, device-local pins (rust-v0.179.0) → [task-cbp-950.md](task-cbp-950.md)
+- [x] `CBP-951` [Codex] Add Terminal Workspace note: open files and show them in the file manager from the TUI sidebar (rust-v0.179.0) → [task-cbp-951.md](task-cbp-951.md)
+- [x] `CBP-952` [Codex] Add Permission Profiles callout: separate approval for unsandboxed retries (rust-v0.179.0) → [task-cbp-952.md](task-cbp-952.md)

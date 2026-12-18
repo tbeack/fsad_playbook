@@ -1,5 +1,16 @@
 ## Changes in This Version
 
+### v4.1.108 — 2026-12-18
+
+**Codex CLI rust-v0.179.0 auto-update (CBP-947 to CBP-952)**
+
+- **CBP-947 — [Codex] Conversation only shortcut.** Added a Keyboard Shortcuts row: press `Ctrl+X` then `o` to hide both sidebars and focus on the conversation. Your draft stays (rust-v0.179.0).
+- **CBP-948 — [Codex] `/tui` transcript select mode.** Updated the `/tui` row: in select mode, copy transcript text with Vim-style motions and press `Enter` to open a link. You can also expand one command inside a grouped transcript entry (rust-v0.179.0).
+- **CBP-949 — [Codex] `/mcp login` autocomplete.** Updated the `/mcp login` row: the command now autocompletes MCP server names (rust-v0.179.0).
+- **CBP-950 — [Codex] Pin Cloud tasks in the Agents overview.** Updated the `codex agents` row: you can pin Cloud tasks in the Agents overview. When shared sections aren't available, the pins stay on this device only (rust-v0.179.0).
+- **CBP-951 — [Codex] Open files from the TUI sidebar.** Added a Terminal Workspace note: on macOS and Linux, you can open a file from the TUI sidebar or show it in your desktop file manager (rust-v0.179.0).
+- **CBP-952 — [Codex] Separate approval for unsandboxed retries.** Added a Permission Profiles callout: when Codex retries a sandboxed command without sandbox restrictions, it asks you to approve the retry separately (rust-v0.179.0).
+
 ### v4.1.107 — 2026-12-18
 
 **Claude Code v2.1.352 updates (CBP-939 to CBP-946)**
