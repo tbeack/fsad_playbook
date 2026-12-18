@@ -6,6 +6,21 @@
     </header>
     <div class="changelog-body">
       <section>
+        <h3>v4.1.107 <span class="changelog-date">· 2026-12-18</span></h3>
+        <p><strong>Claude Code v2.1.352 updates (CBP-939 to CBP-946).</strong></p>
+        <ul>
+          <li><strong>CBP-939 — [Claude] <code>/code-review --stack</code>.</strong> Updated the <code>/code-review</code> row: <code>--stack</code> reviews a branch and the branches it's stacked on in one run, with findings grouped by branch; with <code>--comment</code>, each finding goes to its own branch's pull request (v2.1.352).</li>
+          <li><strong>CBP-940 — [Claude] Deny/ask rules on one MCP tool parameter.</strong> Updated the <code>Tool(param:value)</code> note: deny and ask rules can now target one parameter of an MCP tool, such as <code>mcp__github__create_pull_request(repo:acme*)</code> (v2.1.352).</li>
+          <li><strong>CBP-941 — [Claude] <code>sandbox.network.allowLocalPorts</code>.</strong> Added this setting to the sandbox network table (macOS only): lets sandboxed commands connect to specific localhost ports, such as a local dev server or database (v2.1.352).</li>
+          <li><strong>CBP-942 — [Claude] Fast mode on Claude Models on Google Cloud.</strong> Updated the <code>/fast</code> row: fast mode is now available there for Opus 5.5 and the newest Fable, except in Claude Desktop, falling back to standard speed if refused (v2.1.352).</li>
+          <li><strong>CBP-943 — [Claude] <code>OTEL_LOG_TOOL_NAMES</code>.</strong> Added this env var to the Opt-in Detail Levels callout: logs MCP, skill, and plugin names — without tool inputs — on the tool, <code>skill_activated</code>, and <code>plugin_loaded</code> events (v2.1.352).</li>
+          <li><strong>CBP-944 — [Claude] <code>pluginRedirects</code> managed setting.</strong> Added a row to the Turn mods off table: administrators can move everyone from a plugin to a vetted copy in a marketplace they manage, keeping its enabled state and non-secret options (v2.1.352).</li>
+          <li><strong>CBP-945 — [Claude] <code>/diff</code> repository tabs.</strong> Updated the <code>/diff</code> row: shows a tab per repository in your session — including one added with <code>/add-dir</code> — and works in sessions started in a folder holding several repositories (v2.1.352).</li>
+          <li><strong>CBP-946 — [Claude] Rust support in <code>/claude-api</code>.</strong> Added a row to the <code>/claude-api</code> skill table: in Rust projects, the skill now reaches for the Anthropic SDK for Rust instead of suggesting cURL (v2.1.352).</li>
+        </ul>
+      </section>
+
+      <section>
         <h3>v4.1.106 <span class="changelog-date">· 2026-12-17</span></h3>
         <p><strong>Claude Code v2.1.349 updates (CBP-929 to CBP-938).</strong></p>
         <ul>
