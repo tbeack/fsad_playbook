@@ -6,6 +6,21 @@
     </header>
     <div class="changelog-body">
       <section>
+        <h3>v4.1.109 <span class="changelog-date">· 2026-12-19</span></h3>
+        <p><strong>Claude Code v2.1.353 updates (CBP-953 to CBP-960).</strong></p>
+        <ul>
+          <li><strong>CBP-953 — [Claude] Skills from MCP servers, now GA.</strong> Updated the Skills from MCP servers note: this is now generally available, no longer a beta feature (v2.1.353).</li>
+          <li><strong>CBP-954 — [Claude] <code>earlier_results</code> in JSON output.</strong> Updated the <code>--output-format json</code> row: the response now adds <code>earlier_results</code> — the answers of earlier turns — when a background task or another session's message starts a later turn (v2.1.353).</li>
+          <li><strong>CBP-955 — [Claude] <code>Ctrl+X d</code> to deny and continue.</strong> Updated the blocked-action prompt note: press <code>Ctrl+X</code> then <code>D</code> to deny a blocked site or command and move straight to the next prompt (v2.1.353).</li>
+          <li><strong>CBP-956 — [Claude] Opus 4.1 retirement dates.</strong> Added a Key Dates bullet: Opus 4.1 retires on Amazon Bedrock on January 8, 2027, having already retired on Vertex AI on September 14, 2026; Claude Code now warns when a session is still pinned to it (v2.1.353).</li>
+          <li><strong>CBP-957 — [Claude] <code>claude doctor</code> Claude in Chrome section.</strong> Updated the Claude in Chrome note: <code>claude doctor</code> now shows when your organization's policy disables it and names the policy key (v2.1.353).</li>
+          <li><strong>CBP-958 — [Claude] Settings precedence for <code>disableAllHooks</code> and siblings.</strong> Updated the <code>disableAllHooks</code> entry: it, <code>disableSkillShellExecution</code>, and <code>skipWebFetchPreflight: false</code> set in user settings now win over a project's checked-in <code>settings.json</code>, but not over <code>settings.local.json</code> (v2.1.353).</li>
+          <li><strong>CBP-959 — [Claude] Auto mode shows block rules up front.</strong> Updated the auto mode settings note: introduces <code>autoMode.soft_deny</code> alongside <code>hard_deny</code>, and auto mode now shows Claude your <code>permissions.deny</code>, <code>soft_deny</code>, and <code>hard_deny</code> rules on every provider so it runs into fewer blocks (v2.1.353).</li>
+          <li><strong>CBP-960 — [Claude] Workflows resume after a restart.</strong> Added a Dynamic Workflows note: in cloud and Remote Control sessions, a workflow can continue by itself after a restart without rerunning agents that had already finished (v2.1.353).</li>
+        </ul>
+      </section>
+
+      <section>
         <h3>v4.1.108 <span class="changelog-date">· 2026-12-18</span></h3>
         <p><strong>Codex CLI rust-v0.179.0 auto-update (CBP-947 to CBP-952).</strong></p>
         <ul>

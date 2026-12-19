@@ -1,5 +1,18 @@
 ## Changes in This Version
 
+### v4.1.109 — 2026-12-19
+
+**Claude Code v2.1.353 updates (CBP-953 to CBP-960)**
+
+- **CBP-953 — [Claude] Skills from MCP servers, now GA.** Updated the Skills from MCP servers note: this is now generally available, no longer a beta feature (v2.1.353).
+- **CBP-954 — [Claude] `earlier_results` in JSON output.** Updated the `--output-format json` row: the response now adds `earlier_results` — the answers of earlier turns — when a background task or another session's message starts a later turn (v2.1.353).
+- **CBP-955 — [Claude] `Ctrl+X d` to deny and continue.** Updated the blocked-action prompt note: press `Ctrl+X` then `D` to deny a blocked site or command and move straight to the next prompt (v2.1.353).
+- **CBP-956 — [Claude] Opus 4.1 retirement dates.** Added a Key Dates bullet: Opus 4.1 retires on Amazon Bedrock on January 8, 2027, having already retired on Vertex AI on September 14, 2026; Claude Code now warns when a session is still pinned to it (v2.1.353).
+- **CBP-957 — [Claude] `claude doctor` Claude in Chrome section.** Updated the Claude in Chrome note: `claude doctor` now shows when your organization's policy disables it and names the policy key (v2.1.353).
+- **CBP-958 — [Claude] Settings precedence for `disableAllHooks` and siblings.** Updated the `disableAllHooks` entry: it, `disableSkillShellExecution`, and `skipWebFetchPreflight: false` set in user settings now win over a project's checked-in `settings.json`, but not over `settings.local.json` (v2.1.353).
+- **CBP-959 — [Claude] Auto mode shows block rules up front.** Updated the auto mode settings note: introduces `autoMode.soft_deny` alongside `hard_deny`, and auto mode now shows Claude your `permissions.deny`, `soft_deny`, and `hard_deny` rules on every provider so it runs into fewer blocks (v2.1.353).
+- **CBP-960 — [Claude] Workflows resume after a restart.** Added a Dynamic Workflows note: in cloud and Remote Control sessions, a workflow can continue by itself after a restart without rerunning agents that had already finished (v2.1.353).
+
 ### v4.1.108 — 2026-12-18
 
 **Codex CLI rust-v0.179.0 auto-update (CBP-947 to CBP-952)**
