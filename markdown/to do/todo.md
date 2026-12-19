@@ -1007,3 +1007,12 @@
 - [x] `CBP-950` [Codex] Update `codex agents` row: pin Cloud tasks in the Agents overview, device-local pins (rust-v0.179.0) → [task-cbp-950.md](task-cbp-950.md)
 - [x] `CBP-951` [Codex] Add Terminal Workspace note: open files and show them in the file manager from the TUI sidebar (rust-v0.179.0) → [task-cbp-951.md](task-cbp-951.md)
 - [x] `CBP-952` [Codex] Add Permission Profiles callout: separate approval for unsandboxed retries (rust-v0.179.0) → [task-cbp-952.md](task-cbp-952.md)
+
+- [x] `CBP-953` [Claude] Update Skills from MCP servers note — now generally available (v2.1.353) → [task-cbp-953.md](completed/task-cbp-953.md)
+- [x] `CBP-954` [Claude] Add `earlier_results` to `claude -p --output-format json` row (v2.1.353) → [task-cbp-954.md](completed/task-cbp-954.md)
+- [x] `CBP-955` [Claude] Add `Ctrl+X d` deny-and-continue shortcut to blocked-action prompt note (v2.1.353) → [task-cbp-955.md](completed/task-cbp-955.md)
+- [x] `CBP-956` [Claude] Add Opus 4.1 retirement dates to Key Dates callout (v2.1.353) → [task-cbp-956.md](completed/task-cbp-956.md)
+- [x] `CBP-957` [Claude] Add `claude doctor` Claude in Chrome section note (v2.1.353) → [task-cbp-957.md](completed/task-cbp-957.md)
+- [x] `CBP-958` [Claude] Update settings precedence note for `disableAllHooks` et al. (v2.1.353) → [task-cbp-958.md](completed/task-cbp-958.md)
+- [x] `CBP-959` [Claude] Update auto mode block-rules visibility note (v2.1.353) → [task-cbp-959.md](completed/task-cbp-959.md)
+- [x] `CBP-960` [Claude] Add Dynamic Workflows resume-after-restart note (v2.1.353) → [task-cbp-960.md](completed/task-cbp-960.md)
