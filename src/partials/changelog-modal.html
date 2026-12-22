@@ -6,6 +6,23 @@
     </header>
     <div class="changelog-body">
       <section>
+        <h3>v4.1.110 <span class="changelog-date">· 2026-12-22</span></h3>
+        <p><strong>Claude Code v2.1.354 updates (CBP-961 to CBP-970).</strong></p>
+        <ul>
+          <li><strong>CBP-961 — [Claude] Claude Opus 5.6 released.</strong> Added Opus 5.6 to the model comparison table and updated the <code>best</code>/<code>opus</code> alias row: Opus 5.6 is now the default Opus model on most plans and providers. 1M context; $4/$20 per MTok. A saved Opus 5.5 pick moves to <code>opus</code> automatically — on Pro and Max at once, on Team and Enterprise once an admin allows it. On Enterprise, Opus 5.6 is off at first and the default stays on Opus 5.5 until an admin turns it on (v2.1.354).</li>
+          <li><strong>CBP-962 — [Claude] Claude Sonnet 5.6 released.</strong> Added Sonnet 5.6 to the model table and updated the <code>sonnet</code> alias row: now the default Sonnet model on most plans and providers. 1M context; $2/$10 per MTok. On most Bedrock regions and Claude Platform on AWS, <code>sonnet</code> and <code>opusplan</code> now resolve to Sonnet 5.6, was 4.5 / 4.6 (v2.1.354).</li>
+          <li><strong>CBP-963 — [Claude] Effort defaults to medium on Opus 5.6/Sonnet 5.6.</strong> Updated the Default Effort by Model callout: effort now starts at <code>medium</code> on both, and a saved effort level or <code>/autocompact</code> window from Opus 5.5 or Sonnet 5.5 doesn't carry over — set it again (v2.1.354).</li>
+          <li><strong>CBP-964 — [Claude] Key Dates: Opus 5.6 / Sonnet 5.6 release.</strong> Added a Key Dates bullet for the December 21, 2026 release of both models, their pricing, and the v2.1.354 requirement (v2.1.354).</li>
+          <li><strong>CBP-965 — [Claude] Fast mode for Opus 5.6 on Vertex/GCP.</strong> Updated the <code>/fast</code> row: fast mode is now available for Opus 5.6 on Google Cloud's Agent Platform (Vertex) and Claude Models on Google Cloud, not yet on Bedrock's Mantle endpoint; new terminal/VS Code sessions stay on Opus 5.5 where Opus 5.6 can't run fast (v2.1.354).</li>
+          <li><strong>CBP-966 — [Claude] <code>Shift+Up</code>/<code>Shift+Down</code> effort shortcut.</strong> Added a Keyboard Shortcuts row: raise or lower effort by one step, on cloud sessions and the newest models only (<code>Ctrl+X</code> then <code>=</code>/<code>-</code> on Apple Terminal) (v2.1.354).</li>
+          <li><strong>CBP-967 — [Claude] Sending local files to connectors.</strong> Updated the <code>/mcp</code> row: Claude can now send local files to a supporting connector and save files it offers under <code>connector-downloads</code> in <code>~/.claude/projects</code> — terminal, VS Code, and desktop app only (v2.1.354).</li>
+          <li><strong>CBP-968 — [Claude] <code>sandbox.filesystem.ask</code>.</strong> Added this setting to the sandbox filesystem table: paths that stay blocked until you allow them on a prompt, a middle ground between always-allowed and never-allowed paths (v2.1.354).</li>
+          <li><strong>CBP-969 — [Claude] <code>MEMORY.md</code> load-limit warning.</strong> Updated the "Ignoring MEMORY.md" card: Claude Code now warns at start-up and in <code>/status</code> when a project's <code>MEMORY.md</code> is over its 200-line or 25KB load limit (v2.1.354).</li>
+          <li><strong>CBP-970 — [Claude] To-do tools off by default on Bedrock/AWS Sonnet.</strong> Updated the Todo Tools card: <code>sonnet</code> and <code>opusplan</code> now resolve to Sonnet 5.6 on most Bedrock regions and Claude Platform on AWS, which turns the to-do list off there unless <code>CLAUDE_CODE_ENABLE_TODO_TOOLS=1</code> is set (v2.1.354).</li>
+        </ul>
+      </section>
+
+      <section>
         <h3>v4.1.109 <span class="changelog-date">· 2026-12-19</span></h3>
         <p><strong>Claude Code v2.1.353 updates (CBP-953 to CBP-960).</strong></p>
         <ul>
