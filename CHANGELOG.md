@@ -1,5 +1,20 @@
 ## Changes in This Version
 
+### v4.1.110 — 2026-12-22
+
+**Claude Code v2.1.354 updates (CBP-961 to CBP-970)**
+
+- **CBP-961 — [Claude] Claude Opus 5.6 released.** Added Opus 5.6 to the model comparison table and updated the `best`/`opus` alias row: Opus 5.6 is now the default Opus model on most plans and providers. 1M context; $4/$20 per MTok. A saved Opus 5.5 pick moves to `opus` automatically — on Pro and Max at once, on Team and Enterprise once an admin allows it. On Enterprise, Opus 5.6 is off at first and the default stays on Opus 5.5 until an admin turns it on (v2.1.354).
+- **CBP-962 — [Claude] Claude Sonnet 5.6 released.** Added Sonnet 5.6 to the model table and updated the `sonnet` alias row: now the default Sonnet model on most plans and providers. 1M context; $2/$10 per MTok. On most Bedrock regions and Claude Platform on AWS, `sonnet` and `opusplan` now resolve to Sonnet 5.6, was 4.5 / 4.6 (v2.1.354).
+- **CBP-963 — [Claude] Effort defaults to medium on Opus 5.6/Sonnet 5.6.** Updated the Default Effort by Model callout: effort now starts at `medium` on both, and a saved effort level or `/autocompact` window from Opus 5.5 or Sonnet 5.5 doesn't carry over — set it again (v2.1.354).
+- **CBP-964 — [Claude] Key Dates: Opus 5.6 / Sonnet 5.6 release.** Added a Key Dates bullet for the December 21, 2026 release of both models, their pricing, and the v2.1.354 requirement (v2.1.354).
+- **CBP-965 — [Claude] Fast mode for Opus 5.6 on Vertex/GCP.** Updated the `/fast` row: fast mode is now available for Opus 5.6 on Google Cloud's Agent Platform (Vertex) and Claude Models on Google Cloud, not yet on Bedrock's Mantle endpoint; new terminal/VS Code sessions stay on Opus 5.5 where Opus 5.6 can't run fast (v2.1.354).
+- **CBP-966 — [Claude] `Shift+Up`/`Shift+Down` effort shortcut.** Added a Keyboard Shortcuts row: raise or lower effort by one step, on cloud sessions and the newest models only (`Ctrl+X` then `=`/`-` on Apple Terminal) (v2.1.354).
+- **CBP-967 — [Claude] Sending local files to connectors.** Updated the `/mcp` row: Claude can now send local files to a supporting connector and save files it offers under `connector-downloads` in `~/.claude/projects` — terminal, VS Code, and desktop app only (v2.1.354).
+- **CBP-968 — [Claude] `sandbox.filesystem.ask`.** Added this setting to the sandbox filesystem table: paths that stay blocked until you allow them on a prompt, a middle ground between always-allowed and never-allowed paths (v2.1.354).
+- **CBP-969 — [Claude] `MEMORY.md` load-limit warning.** Updated the "Ignoring MEMORY.md" card: Claude Code now warns at start-up and in `/status` when a project's `MEMORY.md` is over its 200-line or 25KB load limit (v2.1.354).
+- **CBP-970 — [Claude] To-do tools off by default on Bedrock/AWS Sonnet.** Updated the Todo Tools card: `sonnet` and `opusplan` now resolve to Sonnet 5.6 on most Bedrock regions and Claude Platform on AWS, which turns the to-do list off there unless `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` is set (v2.1.354).
+
 ### v4.1.109 — 2026-12-19
 
 **Claude Code v2.1.353 updates (CBP-953 to CBP-960)**
