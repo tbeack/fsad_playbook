@@ -6,6 +6,14 @@
     </header>
     <div class="changelog-body">
       <section>
+        <h3>v4.1.111 <span class="changelog-date">· 2026-12-24</span></h3>
+        <p><strong>Claude Code v2.1.358 updates (CBP-971).</strong></p>
+        <ul>
+          <li><strong>CBP-971 — [Claude] Windows auto mode checks non-literal Git Bash <code>rm</code> targets.</strong> Updated the dangerous-<code>rm</code> paragraph in the Sandboxing section: auto mode's Windows Git Bash check now also covers a target that isn't written out literally — such as after a <code>cd</code>, or a glob like <code>cd out &amp;&amp; rm -rf *</code> — and can approve the command once checked, instead of defaulting to asking or refusing (v2.1.358).</li>
+        </ul>
+      </section>
+
+      <section>
         <h3>v4.1.110 <span class="changelog-date">· 2026-12-22</span></h3>
         <p><strong>Claude Code v2.1.354 updates (CBP-961 to CBP-970).</strong></p>
         <ul>
