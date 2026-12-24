@@ -1,5 +1,11 @@
 ## Changes in This Version
 
+### v4.1.111 — 2026-12-24
+
+**Claude Code v2.1.358 updates (CBP-971)**
+
+- **CBP-971 — [Claude] Windows auto mode checks non-literal Git Bash `rm` targets.** Updated the dangerous-`rm` paragraph in the Sandboxing section: auto mode's Windows Git Bash check now also covers a target that isn't written out literally — such as after a `cd`, or a glob like `cd out && rm -rf *` — and can approve the command once checked, instead of defaulting to asking or refusing (v2.1.358).
+
 ### v4.1.110 — 2026-12-22
 
 **Claude Code v2.1.354 updates (CBP-961 to CBP-970)**

@@ -1027,3 +1027,5 @@
 - [x] `CBP-968` [Claude] Add `sandbox.filesystem.ask` setting row (v2.1.354) → [task-cbp-968.md](completed/task-cbp-968.md)
 - [x] `CBP-969` [Claude] Update `MEMORY.md` ignoring card — 200-line/25KB load-limit startup warning (v2.1.354) → [task-cbp-969.md](completed/task-cbp-969.md)
 - [x] `CBP-970` [Claude] Update Todo Tools card — sonnet/opusplan on Bedrock/AWS now resolve to Sonnet 5.6 (v2.1.354) → [task-cbp-970.md](completed/task-cbp-970.md)
+
+- [x] `CBP-971` [Claude] Update dangerous-`rm` paragraph — Windows auto mode checks non-literal Git Bash targets (v2.1.358) → [task-cbp-971.md](completed/task-cbp-971.md)
