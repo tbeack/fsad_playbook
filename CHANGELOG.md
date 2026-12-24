@@ -1,5 +1,19 @@
 ## Changes in This Version
 
+### v4.1.112 — 2026-12-24
+
+**Codex CLI rust-v0.180.0 auto-update (CBP-972 to CBP-980)**
+
+- **CBP-972 — [Codex] Automatic approval review by default.** rust-v0.180.0 changes who reviews approval requests. In eligible `workspace-write` sessions, a separate AI reviewer now approves or denies them by default. Set `approvals_reviewer = "user"` to review them yourself. Older text on the page that said Codex always asks you is corrected.
+- **CBP-973 — [Codex] Effort, verbosity and reasoning summary flags.** rust-v0.180.0 adds `--effort` to `codex exec` and `codex review`. Local runs also get `--verbosity` and `--reasoning-summary`.
+- **CBP-974 — [Codex] New `codex exec` controls.** rust-v0.180.0 adds flags to local `codex exec` runs: `--service-tier`, `--approvals-reviewer`, `--web-search`, and `--read-memories` or `--no-read-memories`. The `web_search` config row now also lists the `indexed` mode.
+- **CBP-975 — [Codex] Long-running MCP tasks.** rust-v0.180.0 follows long-running MCP tasks until they finish and shows live progress in the TUI and in `codex exec`. The connection must use MCP 2026-07-28. Codex checks eligible local stdio servers for it by default. HTTP servers need the `mcp_2026_07_28` feature, which is off by default.
+- **CBP-976 — [Codex] Switch sessions and open settings during a turn.** rust-v0.180.0 lets you start a new session, resume a thread by name or ID, or open settings while a turn is running. The `/new` and `/clear` row no longer calls the two commands equivalent, because `/clear` still waits for the turn to end.
+- **CBP-977 — [Codex] Open file links from either chat.** rust-v0.180.0 opens file links from either chat in split view. Local documents and media open in their desktop apps. Source locations stay in the sidebar.
+- **CBP-978 — [Codex] `/export` no longer drops messages silently.** rust-v0.180.0 fixes `/export` leaving out messages without telling you. If Codex can't load the full history, it asks you to retry and leaves your clipboard and files unchanged.
+- **CBP-979 — [Codex] Shared OpenTelemetry labels.** rust-v0.180.0 adds `[otel.resource_attributes]`. Use it to put the same labels, such as team or environment, on exported logs, traces and metrics.
+- **CBP-980 — [Codex] TUI diagnostic logs on by default.** rust-v0.180.0 writes rotating TUI diagnostic logs by default and adds recent session logs to diagnostic reports.
+
 ### v4.1.111 — 2026-12-24
 
 **Claude Code v2.1.358 updates (CBP-971)**

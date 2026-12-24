@@ -6,6 +6,22 @@
     </header>
     <div class="changelog-body">
       <section>
+        <h3>v4.1.112 <span class="changelog-date">· 2026-12-24</span></h3>
+        <p><strong>Codex CLI rust-v0.180.0 auto-update (CBP-972 to CBP-980).</strong></p>
+        <ul>
+          <li><strong>CBP-972 — [Codex] Automatic approval review by default.</strong> rust-v0.180.0 changes who reviews approval requests. In eligible <code>workspace-write</code> sessions, a separate AI reviewer now approves or denies them by default. Set <code>approvals_reviewer = "user"</code> to review them yourself. Older text on the page that said Codex always asks you is corrected.</li>
+          <li><strong>CBP-973 — [Codex] Effort, verbosity and reasoning summary flags.</strong> rust-v0.180.0 adds <code>--effort</code> to <code>codex exec</code> and <code>codex review</code>. Local runs also get <code>--verbosity</code> and <code>--reasoning-summary</code>.</li>
+          <li><strong>CBP-974 — [Codex] New <code>codex exec</code> controls.</strong> rust-v0.180.0 adds flags to local <code>codex exec</code> runs: <code>--service-tier</code>, <code>--approvals-reviewer</code>, <code>--web-search</code>, and <code>--read-memories</code> or <code>--no-read-memories</code>. The <code>web_search</code> config row now also lists the <code>indexed</code> mode.</li>
+          <li><strong>CBP-975 — [Codex] Long-running MCP tasks.</strong> rust-v0.180.0 follows long-running MCP tasks until they finish and shows live progress in the TUI and in <code>codex exec</code>. The connection must use MCP 2026-07-28. Codex checks eligible local stdio servers for it by default. HTTP servers need the <code>mcp_2026_07_28</code> feature, which is off by default.</li>
+          <li><strong>CBP-976 — [Codex] Switch sessions and open settings during a turn.</strong> rust-v0.180.0 lets you start a new session, resume a thread by name or ID, or open settings while a turn is running. The <code>/new</code> and <code>/clear</code> row no longer calls the two commands equivalent, because <code>/clear</code> still waits for the turn to end.</li>
+          <li><strong>CBP-977 — [Codex] Open file links from either chat.</strong> rust-v0.180.0 opens file links from either chat in split view. Local documents and media open in their desktop apps. Source locations stay in the sidebar.</li>
+          <li><strong>CBP-978 — [Codex] <code>/export</code> no longer drops messages silently.</strong> rust-v0.180.0 fixes <code>/export</code> leaving out messages without telling you. If Codex can't load the full history, it asks you to retry and leaves your clipboard and files unchanged.</li>
+          <li><strong>CBP-979 — [Codex] Shared OpenTelemetry labels.</strong> rust-v0.180.0 adds <code>[otel.resource_attributes]</code>. Use it to put the same labels, such as team or environment, on exported logs, traces and metrics.</li>
+          <li><strong>CBP-980 — [Codex] TUI diagnostic logs on by default.</strong> rust-v0.180.0 writes rotating TUI diagnostic logs by default and adds recent session logs to diagnostic reports.</li>
+        </ul>
+      </section>
+
+      <section>
         <h3>v4.1.111 <span class="changelog-date">· 2026-12-24</span></h3>
         <p><strong>Claude Code v2.1.358 updates (CBP-971).</strong></p>
         <ul>
