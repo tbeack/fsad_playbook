@@ -372,6 +372,8 @@ orders, and payments.
 
     <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:1.5rem;"><strong>MCP connection sharing by default (rust-v0.173.0):</strong> Codex shares MCP connections by default. Older local servers that need <code>initialize</code> as their first request also work.</p>
 
+    <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:1.5rem;"><strong>Long-running MCP tasks (rust-v0.180.0):</strong> Some MCP servers return a task ID first and finish the work later. Codex follows the task until it finishes if the server supports MCP tasks and the connection uses MCP 2026-07-28. Codex checks eligible local stdio servers for that protocol by default. For HTTP servers, turn on the <code>mcp_2026_07_28</code> feature, which is off by default. Live progress shows in the TUI and in <code>codex exec</code>. With <code>codex exec --json</code>, read it from the <code>progress</code> field of <code>item.updated</code> events.</p>
+
     <div class="step-card">
       <span class="step-number">1</span>
       <h3>Add an MCP Server</h3>
@@ -614,7 +616,7 @@ codex mcp add google-workspace -- /path/to/google_workspace_mcp</code></pre>
 
     <div class="callout callout-warning" style="margin-top:1.5rem;">
       <div class="callout-title">Review Isn't Only Manual (rust-v0.148.0)</div>
-      <p><code>/review</code> is no longer the only path into review. <strong>Automatic review is enforced for managed models</strong> — under a managed configuration, review runs on its own rather than waiting for you to invoke it. <strong>Strict automatic review is also enforced for MCP tool calls</strong>, so tool invocations routed through MCP servers are reviewed before they proceed. Expect review to fire without being asked in enterprise and managed deployments.</p>
+      <p><code>/review</code> is no longer the only path into review. <strong>Automatic review is enforced for managed models</strong> — under a managed configuration, review runs on its own rather than waiting for you to invoke it. <strong>Strict automatic review is also enforced for MCP tool calls</strong>, so tool invocations routed through MCP servers are reviewed before they proceed. Expect review to fire without being asked in enterprise and managed deployments. As of rust-v0.180.0, eligible <code>workspace-write</code> sessions also use automatic approval review by default. That reviewer checks approval requests. It doesn't run <code>/review</code> on your diff.</p>
     </div>
 
     <div class="callout callout-tip" style="margin-top:1.5rem;">
@@ -1002,7 +1004,7 @@ log_path = pathlib.Path.home() / <span class="str">".codex"</span> / <span class
           <tr><td><code>/persistent</code></td><td>Turn Persistent mode on or off in supported chats (rust-v0.178.0). Press <kbd>Tab</kbd> to steer the current turn, even while it sleeps.</td></tr>
           <tr><td><code>/fork</code></td><td>Clone conversation to a new thread, including paginated history from the parent. Choose "temporary" in the picker (or use the <code>--temp</code> flag) for forks that don't appear in thread listings — ideal for exploratory side work (rust-v0.146.0).</td></tr>
           <tr><td><code>/side</code></td><td>Open an ephemeral branch for a focused follow-up; doesn't pollute main context. Switch between open side conversations without closing them (rust-v0.146.0).</td></tr>
-          <tr><td><code>/new</code> <code>/clear</code></td><td>Start a fresh conversation within the same CLI session (both commands are equivalent). Use the thread picker to <strong>pin</strong> important threads for quick access, and organize them into persistent, manually ordered sections (rust-v0.146.0, extended rust-v0.147.0).</td></tr>
+          <tr><td><code>/new</code> <code>/clear</code></td><td>Start a fresh conversation within the same CLI session. <code>/clear</code> also clears the terminal. As of rust-v0.180.0, you can run <code>/new</code> while a turn is running, except in ephemeral sessions. <code>/clear</code> isn't available until the turn ends. Use the thread picker to <strong>pin</strong> important threads for quick access, and organize them into persistent, manually ordered sections (rust-v0.146.0, extended rust-v0.147.0).</td></tr>
           <tr><td><code>/archive</code></td><td>Archive the current session — protected from resume or fork until restored. CLI: <code>codex archive</code> / <code>codex unarchive</code>, or archive and restore directly from the resume picker. (v0.136.0, picker support rust-v0.148.0)</td></tr>
           <tr><td><code>/delete</code></td><td>Permanently delete the current session with confirmation. Cleans up subagent threads. Also available as <code>codex delete</code>. (v0.140.0)</td></tr>
           <tr><td><code>/compact</code></td><td>Summarize conversation to free context tokens</td></tr>
@@ -1025,7 +1027,7 @@ log_path = pathlib.Path.home() / <span class="str">".codex"</span> / <span class
           <tr><td><code>/tui</code></td><td>Toggle fullscreen TUI mode. As of rust-v0.157.0, fullscreen transcripts are <strong>enabled by default</strong> — no opt-in needed. The fullscreen mode adds transcript search, mouse-based text selection, right-click copying, and Shift-click to extend selections. (rust-v0.156.0) As of rust-v0.179.0, in transcript select mode you can copy text with Vim-style motions and press <kbd>Enter</kbd> to open a link. You can expand one command inside a grouped transcript entry.</td></tr>
           <tr><td><code>/voice</code></td><td>Start a voice conversation with live transcripts and microphone controls. Voice is enabled by default as of rust-v0.156.0 — no opt-in needed. Press <kbd>F8</kbd> to toggle the microphone, or use <code>/voice settings</code> to pick a different voice. Bundled audio runtimes are included for Linux and Windows. Choose your microphone, speaker, and microphone input channels for voice conversations; preferences are saved locally (rust-v0.161.0).</td></tr>
           <tr><td><code>/vim</code></td><td>Toggle Vim modal editing in the composer. Set <code>vim_mode = true</code> in <code>config.toml</code> to enable by default. As of rust-v0.177.0, Vim mode takes counts such as <code>3w</code> and <code>2dd</code>, and adds the <code>P</code>, <code>X</code> and <code>S</code> bindings.</td></tr>
-          <tr><td><code>/config</code></td><td>Open a searchable TUI preferences panel. Search settings across categories, change supported settings immediately, and see which changes require a restart. (rust-v0.163.0) As of rust-v0.174.0, a reasoning summary picker under Sessions lets you choose Auto, Concise, Detailed, or None.</td></tr>
+          <tr><td><code>/config</code></td><td>Open a searchable TUI preferences panel. Search settings across categories, change supported settings immediately, and see which changes require a restart. (rust-v0.163.0) As of rust-v0.174.0, a reasoning summary picker under Sessions lets you choose Auto, Concise, Detailed, or None. As of rust-v0.180.0, you can open <code>/config</code> while a turn is running.</td></tr>
           <tr><td><code>/presets</code></td><td>Save reusable prompts and slash commands in ten numbered slots, with a keyboard shortcut menu for quick access. (rust-v0.164.0)</td></tr>
           <tr><td><code>/keymap</code> <code>[debug]</code></td><td>Remap TUI keyboard shortcuts interactively. As of rust-v0.150.0 you can bind shortcuts to cycle through permission modes. Use <code>/keymap debug</code> to inspect raw terminal key events — helpful when Vim mode or chord bindings don't register. As of rust-v0.163.0, configure a leader key from within <code>/keymap</code> — the default is <kbd>Ctrl+X</kbd>. Shortcut hints stay open until you choose or cancel, and voice mute moves to <kbd>F9</kbd>.</td></tr>
           <tr><td><code>/statusline</code></td><td>Configure footer status items — including the estimated thread credits/cost item for eligible workspaces (rust-v0.148.0). As of rust-v0.173.0, each row supports alignment: left, center, right, or spread. As of rust-v0.178.0, you can choose a custom MCP footer from <code>/statusline</code> in local chats. You don't need an experimental setting or a restart.</td></tr>
@@ -1034,7 +1036,7 @@ log_path = pathlib.Path.home() / <span class="str">".codex"</span> / <span class
           <tr><td><code>/personality</code></td><td>Set agent personality (friendly / pragmatic / none)</td></tr>
           <tr><td><code>/copy</code></td><td>Copy the latest completed response to clipboard (also <kbd>Ctrl+O</kbd>). As of rust-v0.150.0, opens a picker so you can copy the full response, an individual code block, or a blockquote. As of rust-v0.154.0, copied content preserves formatting when pasted into rich-text apps, and the picker can also copy status output or individual session fields. As of rust-v0.162.0, navigate and copy transcript blocks within the picker; use <kbd>Ctrl+Insert</kbd> to copy selections. Tune mouse-wheel scroll speed with the <code>tui.mouse_scroll_speed</code> config option.</td></tr>
           <tr><td><code>/rename</code></td><td>Rename the current thread — suggests an editable title based on the conversation. Unnamed terminal tasks also receive descriptive titles automatically. (rust-v0.150.0)</td></tr>
-          <tr><td><code>/export</code></td><td>Export the complete conversation as Markdown — copy it to the clipboard or write it to a new file (rust-v0.148.0)</td></tr>
+          <tr><td><code>/export</code></td><td>Export the complete conversation as Markdown — copy it to the clipboard or write it to a new file (rust-v0.148.0). As of rust-v0.180.0, if Codex can't load the full history, it asks you to retry. Your clipboard and files stay unchanged. Earlier versions could leave out messages without telling you.</td></tr>
           <tr><td><code>/status</code></td><td>Open a tabbed report showing live usage, rate limits, and confirmed permissions (rust-v0.174.0). Copy any field or the full report. Eligible workspaces also show estimated thread credits or cost, matching the figures in status lines and terminal titles (rust-v0.148.0). As of rust-v0.178.0, <code>/status</code> shows monthly spending for supported providers and gateways. Codex warns you at 70% and 85% of your spending limit.</td></tr>
           <tr><td><code>/usage</code></td><td>View daily, weekly, and cumulative account token activity. Redeem earned usage-limit reset credits directly from this view. (v0.140.0) As of rust-v0.152.0, rate-limit banners shown when you hit a limit also offer inline actions to check usage, manage credits, reset limits, or manage your plan.</td></tr>
           <tr><td><code>/debug-config</code></td><td>Print configuration layers and policy diagnostics</td></tr>
@@ -1052,7 +1054,7 @@ log_path = pathlib.Path.home() / <span class="str">".codex"</span> / <span class
           <tr><td><code>--model / -m</code></td><td>Select model (e.g., <code>gpt-5.5</code>, <code>codex-mini-latest</code>)</td></tr>
           <tr><td><code>--sandbox / -s</code></td><td>Set sandbox policy (<code>read-only</code>, <code>workspace-write</code>, <code>danger-full-access</code>)</td></tr>
           <tr><td><code>--approval-mode / -a</code></td><td>Set approval level (<code>auto</code>, <code>read-only</code>, <code>writes</code>, <code>full-access</code>). The <code>writes</code> mode allows declared read-only actions automatically while prompting only for write operations (rust-v0.144.0).</td></tr>
-          <tr><td><code>--approve-for-me</code></td><td>Enables automatically reviewed approvals — Codex reviews and approves its own actions against policy instead of prompting you for each one (rust-v0.147.0).</td></tr>
+          <tr><td><code>--approve-for-me</code></td><td>Sends approval requests to a separate AI reviewer instead of prompting you for each one (rust-v0.147.0). The flag also sets <code>approval_policy</code> to <code>on-request</code> and the sandbox to <code>workspace-write</code>. As of rust-v0.180.0, eligible <code>workspace-write</code> sessions use the AI reviewer by default, so you don't need the flag there.</td></tr>
           <tr><td><code>--quiet / -q</code></td><td>Minimal output for scripting</td></tr>
           <tr><td><code>--json</code></td><td>JSON Lines output for machine consumption; includes reasoning-token usage</td></tr>
           <tr><td><code>-i</code></td><td>Attach image / screenshot (multimodal)</td></tr>
@@ -1062,11 +1064,18 @@ log_path = pathlib.Path.home() / <span class="str">".codex"</span> / <span class
           <tr><td><code>--no-project-doc</code></td><td>Skip AGENTS.md loading</td></tr>
           <tr><td><code>--output-schema</code></td><td>Enforce JSON Schema on response (use with <code>exec</code>)</td></tr>
           <tr><td><code>--ephemeral</code></td><td>No session persistence (use with <code>exec</code>)</td></tr>
+          <tr><td><code>--effort &lt;LEVEL&gt;</code></td><td>Set reasoning effort for <code>codex exec</code> and <code>codex review</code>, for example <code>high</code>. Also works with <code>codex exec --cloud</code>, which saves the level on the thread. In local and remote runs, it overrides <code>-c model_reasoning_effort</code>. (rust-v0.180.0)</td></tr>
+          <tr><td><code>--verbosity</code></td><td>Set response detail on supported models: <code>low</code>, <code>medium</code> or <code>high</code>. Local <code>codex exec</code> and <code>codex review</code> only. A fork needs a prompt to use it. (rust-v0.180.0)</td></tr>
+          <tr><td><code>--reasoning-summary</code></td><td>Set the reasoning summary: <code>auto</code>, <code>concise</code>, <code>detailed</code> or <code>none</code>. Local <code>codex exec</code> and <code>codex review</code> only. On resume, it replaces the saved setting. (rust-v0.180.0)</td></tr>
           <tr><td><code>codex update</code></td><td>Update Codex CLI to the latest version</td></tr>
           <tr><td><code>codex remote-control</code></td><td>Start a headless, remotely controllable app-server — a simpler entrypoint than configuring the full app-server stack. Allows external clients to drive a Codex session via the protocol API (v0.130.0). Use <code>codex remote-control pair</code> to generate a manual pairing code from a running daemon when automated OAuth pairing isn't available (rust-v0.143.0). As of rust-v0.155.0, the daemon's auto-update schedule is configurable, <code>codex app-server daemon update</code> triggers an update on demand, and saved threads/active goals recover automatically after a daemon restart. As of rust-v0.171.0, <code>/rc</code> and <code>/remote</code> manage local remote control and show device pairing codes from inside the TUI, and <code>codex exec --remote &lt;ADDR&gt;</code> starts or resumes a noninteractive session on an existing app server.</td></tr>
           <tr><td><code>--no-daemon</code></td><td>Bypass the local background server and run without a daemon process. As of rust-v0.157.0, the daemon starts automatically by default — use this flag to opt out. Useful when the daemon is not desired or when troubleshooting daemon issues. Use <code>/daemon</code> from within the TUI to update the daemon in place. (rust-v0.156.0)</td></tr>
           <tr><td><code>codex exec --cyber-access-program</code></td><td>Select a Cyber access program for one turn. The TypeScript SDK equivalent is the <code>cyberAccessProgram</code> option. The override works even with <code>cli_daybreak</code> disabled and leaves the saved choice unchanged (rust-v0.161.0).</td></tr>
           <tr><td><code>codex exec fork</code></td><td>Fork an existing session non-interactively from the CLI — branch a thread for scripted or automated follow-up work without opening the TUI (rust-v0.148.0).</td></tr>
+          <tr><td><code>codex exec --service-tier &lt;TIER&gt;</code></td><td>Request a service tier, such as <code>fast</code> or <code>flex</code>, for a new local prompt, fork or review. Doesn't work with <code>resume</code>. (rust-v0.180.0)</td></tr>
+          <tr><td><code>codex exec --approvals-reviewer</code></td><td>Choose who reviews approval requests: <code>user</code> or <code>auto-review</code>. Works with local prompts, <code>resume</code> and <code>fork</code>. On <code>resume</code>, Codex saves the choice for that thread. You can't combine it with <code>--approve-for-me</code>. (rust-v0.180.0)</td></tr>
+          <tr><td><code>codex exec --web-search &lt;MODE&gt;</code></td><td>Choose the web search mode: <code>disabled</code>, <code>cached</code>, <code>indexed</code> or <code>live</code>. Works with local prompts, <code>resume</code> and <code>fork</code>. A fork needs a prompt to use it. Full access can change <code>cached</code> to <code>live</code>. (rust-v0.180.0)</td></tr>
+          <tr><td><code>codex exec --read-memories</code> / <code>--no-read-memories</code></td><td>Turn memory reads on or off for one new local prompt or review. Reads still need the memories feature to be on. The flags don't change whether Codex creates memories. (rust-v0.180.0)</td></tr>
           <tr><td><code>codex doctor</code></td><td>Run support-ready diagnostics across runtime, auth, terminal, network, config, storage, and local state. Added in v0.131.0; storage diagnostics added in rust-v0.148.0. Pass <code>--network-only</code> for focused configuration, connectivity, and WebSocket diagnostics (rust-v0.166.0).</td></tr>
           <tr><td><code>codex agents</code></td><td>Open an interactive dashboard to search, start, open, rename, and stop tasks, with configurable shortcuts (rust-v0.149.0). As of rust-v0.167.0, pass <code>--no-daemon</code> to open the command center without starting a background daemon; the command center and session picker now mark unread results. As of rust-v0.169.0, search older tasks by name, prompt preview, or working directory. As of rust-v0.176.0, search archived chats from the Agents overview, browse their history, and press <code>R</code> to restore one. Archived chats open read-only. As of rust-v0.177.0, switching between conversations, side chats and Command Center tasks keeps live output and editor state. As of rust-v0.179.0, you can pin Cloud tasks in the Agents overview. If shared sections aren't available, Codex saves the pins on this device only.</td></tr>
           <tr><td><code>codex queue</code></td><td>Send a message to an existing local or remote session without switching into it; reliably wakes idle sessions and resolves duplicate session names (rust-v0.149.0). Pass <code>--resume</code> to also resume an unloaded thread after queueing the message (rust-v0.166.0).</td></tr>
@@ -1086,10 +1095,11 @@ log_path = pathlib.Path.home() / <span class="str">".codex"</span> / <span class
           <tr><td><code>model_verbosity</code></td><td>Response verbosity: <code>low</code> / <code>medium</code> / <code>high</code></td><td><code>medium</code></td></tr>
           <tr><td><code>vim_mode</code></td><td>Enable Vim modal editing in the composer by default</td><td><code>false</code></td></tr>
           <tr><td><code>approval_policy</code></td><td>Approval mode: <code>untrusted</code> / <code>on-request</code> / <code>never</code> / <code>granular</code></td><td><code>on-request</code></td></tr>
+          <tr><td><code>approvals_reviewer</code></td><td>Who reviews approval requests: <code>user</code> (you) or <code>auto_review</code> (a separate AI reviewer). See Permission Profiles for which sessions are eligible for the new default (rust-v0.180.0).</td><td><code>auto_review</code> (eligible sessions), otherwise <code>user</code></td></tr>
           <tr><td><code>sandbox_mode</code></td><td>Sandbox policy: <code>read-only</code> / <code>workspace-write</code> / <code>danger-full-access</code></td><td><code>read-only</code></td></tr>
           <tr><td><code>default_permissions</code></td><td>Named permission profile to apply by default (e.g. <code>":workspace"</code>)</td><td>—</td></tr>
           <tr><td><code>service_tier</code></td><td>OpenAI service tier: <code>flex</code> (cheaper) / <code>fast</code> (lower latency)</td><td><code>fast</code></td></tr>
-          <tr><td><code>web_search</code></td><td>Web search mode: <code>disabled</code> / <code>cached</code> / <code>live</code>. Now supported for compatible custom model providers, not just native OpenAI models (rust-v0.146.0).</td><td><code>cached</code></td></tr>
+          <tr><td><code>web_search</code></td><td>Web search mode: <code>disabled</code> / <code>cached</code> / <code>indexed</code> / <code>live</code>. <code>indexed</code> allows external access only when the search index permits it. Now supported for compatible custom model providers, not just native OpenAI models (rust-v0.146.0).</td><td><code>cached</code></td></tr>
           <tr><td><code>project_doc_max_bytes</code></td><td>Max AGENTS.md size in bytes</td><td><code>32768</code></td></tr>
           <tr><td><code>[agents].max_threads</code></td><td>Max concurrent agent threads</td><td><code>6</code></td></tr>
           <tr><td><code>[agents].max_depth</code></td><td>Max agent nesting depth</td><td><code>1</code></td></tr>
@@ -1101,7 +1111,7 @@ log_path = pathlib.Path.home() / <span class="str">".codex"</span> / <span class
           <tr><td><code>tui.max_conversation_width</code></td><td>Limit the width of the conversation and prompt box on wide terminals. Set to a column count (e.g. <code>120</code>) to keep lines readable on ultrawide displays (rust-v0.175.0)</td><td>—</td></tr>
           <tr><td><code>instant_interrupt</code></td><td>Opt-in: new user input immediately steers Codex during model responses or long-running code-mode calls instead of waiting for the current turn to complete (rust-v0.159.0)</td><td><code>false</code></td></tr>
           <tr><td><code>features.cli_daybreak</code></td><td>Daybreak is enabled by default for eligible accounts as of rust-v0.163.0. Eligible accounts need a ChatGPT sign-in, the OpenAI provider, and model/program support. Set <code>features.cli_daybreak=false</code> to opt out. <code>codex exec</code> can also select Daybreak with an OpenAI API key when the server offers access. When disabled, controls and indicators are hidden, <code>/daybreak</code> is unavailable, and automatic Cyber routing is omitted even for saved Daybreak threads (rust-v0.161.0, default-on rust-v0.163.0)</td><td><code>true</code> (eligible accounts)</td></tr>
-          <tr><td><code>[otel]</code></td><td>OpenTelemetry export config (exporter, endpoint, metrics)</td><td>—</td></tr>
+          <tr><td><code>[otel]</code></td><td>OpenTelemetry export config (exporter, endpoint, metrics). <code>[otel.resource_attributes]</code> adds shared labels to logs, traces and metrics (rust-v0.180.0).</td><td>—</td></tr>
         </tbody>
       </table>
     </div>
@@ -1176,7 +1186,7 @@ log_path = pathlib.Path.home() / <span class="str">".codex"</span> / <span class
 <span class="val">rollout_budget_reminder_threshold</span> = 0.8  <span class="cm"># warn at 80% consumed</span></code></pre>
         </div>
         <p style="margin-top:1rem;"><strong>Interactive dashboard (rust-v0.149.0):</strong> Run <code>codex agents</code> to open an interactive dashboard for day-to-day management of running agent tasks — search, start, open, rename, and stop tasks, with configurable keyboard shortcuts. This is distinct from the <code>[agents]</code> config.toml settings above, which govern concurrency and per-role behavior rather than task management. As of rust-v0.155.0, tasks in the dashboard can also be hidden, archived, and deleted. As of rust-v0.167.0, run <code>codex agents --no-daemon</code> to open the command center without starting a background daemon; both the command center and the session picker now mark unread results so you can spot new activity at a glance. As of rust-v0.169.0, search older tasks by name, prompt preview, or working directory. As of rust-v0.172.0, press <kbd>Shift+Up</kbd> / <kbd>Shift+Down</kbd> to jump between task groups in the command center.</p>
-        <p style="margin-top:1rem;"><strong>Guardian review (opt-in, rust-v0.160.0):</strong> Enable Guardian to give Codex persistent review context across multi-agent sessions. When active, Codex retrieves your earlier instructions and includes context from agent handoffs, so sub-agents stay aligned with the original intent even after the conversation spans many turns or role transitions. Guardian is opt-in — enable it from session settings or via the config.</p>
+        <p style="margin-top:1rem;"><strong>Guardian review context (opt-in, rust-v0.160.0):</strong> Guardian is the automatic reviewer for approval requests. It can also look up your earlier instructions and include context from agent handoffs. Those two context features are still opt-in. Turn them on with <code>guardian_conversation_history_tools</code> and <code>guardian_root_handoff_context</code> under <code>[features]</code>. The reviewer itself is on by default in eligible sessions as of rust-v0.180.0.</p>
       </div></div>
     </div>
 
@@ -1255,6 +1265,7 @@ codex --worktree
         </div>
         <p style="margin-top:0.75rem; font-size:0.88rem; color:var(--text-secondary);">Use <kbd>leader z</kbd> to zoom the focused pane and hide the other. Press <kbd>leader z</kbd> again to restore the split view.</p>
         <p style="margin-top:0.75rem; font-size:0.88rem; color:var(--text-secondary);"><strong>Open files from the sidebar (rust-v0.179.0):</strong> On macOS and Linux, you can open a file from the TUI sidebar or show it in your desktop file manager.</p>
+        <p style="margin-top:0.75rem; font-size:0.88rem; color:var(--text-secondary);"><strong>Open file links from either chat (rust-v0.180.0):</strong> In split view, you can click a file link in either chat without switching chats. Local HTML, document and media links open in desktop apps. Source locations, text files and supported image previews stay in the sidebar. Archives and installers show in your file manager. For example, <code>report.html</code> opens the rendered report, and <code>report.html#L12</code> shows line 12 of the source.</p>
       </div></div>
     </div>
 
@@ -1299,6 +1310,7 @@ vim_mode = true
       <div class="collapsible-body"><div class="collapsible-content">
         <p>Codex saves sessions automatically. Resume previous work without re-explaining context. The redesigned resume/fork picker lets you select, resume, or fork any saved session in a single UI — no need to know the session ID upfront. Renamed threads appear as <code>name (thread-id)</code> in resume hints for easy identification, and you can paste text directly into the picker search box to filter sessions. Sessions can also be archived (<code>/archive</code> or <code>codex archive</code>) to protect them from accidental resume or fork — restore any time with <code>codex unarchive</code>. For permanent removal, use <code>/delete</code> or <code>codex delete</code> (confirms before deleting and cleans up subagent threads). (v0.136.0–v0.140.0)</p>
         <p style="margin-top:0.75rem;">As of rust-v0.146.0, you can <strong>pin</strong> important threads from the picker for quick access, open side conversations alongside your main thread, and switch between them without closing either. Forked threads now include paginated parent history and support <strong>temporary forks</strong> that don't appear in thread listings — ideal for exploratory side work. As of rust-v0.147.0, you can organize threads into <strong>persistent, manually ordered sections</strong> in the picker, and browse long transcripts <strong>incrementally</strong> instead of loading the full history at once. As of rust-v0.148.0, archiving and restoring moved into the picker itself — archive or restore a session without dropping out to <code>codex archive</code> / <code>codex unarchive</code>. You can also start drafting your prompt while the TUI is still initializing, with resume and fork progress shown during startup, and resumed sessions now restore their persisted <strong>working directory</strong> and <strong>approval policy</strong> rather than inheriting whatever the current shell happens to be using. As of rust-v0.149.0, <code>codex queue</code> sends a message to an existing local or remote session without switching into it; queued messages now reliably wake idle sessions, resolve duplicate session names more usefully, and preserve pasted or deferred command semantics. As of rust-v0.150.0, tasks are first-class in the composer: <code>@</code>-mention another Codex task to reference it in your prompt, and ask the agent to <strong>read, create, or message tasks</strong> directly from the terminal via its new task-management tools. As of rust-v0.167.0, you can <strong>switch between connected backends</strong> from the terminal session picker without losing your drafts — select a different backend directly in the picker and your in-progress prompt stays intact.</p>
+        <p style="margin-top:0.75rem; font-size:0.88rem; color:var(--text-secondary);"><strong>Switch sessions during a turn (rust-v0.180.0):</strong> While a turn is running, use <code>/new</code> to start a session or <code>/resume &lt;name or ID&gt;</code> to resume one. The <code>/resume</code> picker isn't available until the turn ends. If the resume needs a directory choice or a trust prompt, Codex queues it. Neither command works during a turn in an ephemeral session.</p>
         <div class="code-block" style="margin-top:1rem;">
           <pre><code><span class="cm"># Show session picker (redesigned resume/fork picker in v0.129.0)</span>
 codex resume
@@ -1341,7 +1353,7 @@ codex queue &lt;session&gt; "message"
         <p>Use <code>codex exec</code> for headless execution in pipelines. Combine with <code>--json</code> for machine-readable output.</p>
         <p style="margin-top:0.5rem; font-size:0.88rem; color:var(--text-secondary);"><strong>Untrusted directories (rust-v0.169.0):</strong> In directories Codex does not trust, <code>codex exec</code> and <code>codex review</code> keep project configuration and MCP servers disabled, even when you pass <code>--sandbox workspace-write</code>. Add <code>--trust</code> to explicitly save project trust for that directory before running.</p>
         <p style="margin-top:0.5rem; font-size:0.88rem; color:var(--text-secondary);"><strong>Resume restores sandbox + workspace (rust-v0.172.0):</strong> <code>codex exec resume</code> now restores the saved sandbox permissions, working directory, and workspace roots from the original session, unless you explicitly override them.</p>
-        <p style="margin-top:0.5rem; font-size:0.88rem; color:var(--text-secondary);"><strong>Approval policy on exec (rust-v0.174.0):</strong> <code>codex exec</code> honors your configured approvals for new chats and inherits the saved approval policy and reviewer when you resume or fork a session.</p>
+        <p style="margin-top:0.5rem; font-size:0.88rem; color:var(--text-secondary);"><strong>Approval policy on exec (rust-v0.174.0):</strong> <code>codex exec</code> honors your configured approvals for new chats and inherits the saved approval policy and reviewer when you resume or fork a session. As of rust-v0.180.0, eligible new runs use automatic approval review by default. With manual review, <code>codex exec</code> rejects any approval request it receives, because it runs without a person to answer.</p>
         <p style="margin-top:0.5rem; font-size:0.88rem; color:var(--text-secondary);"><strong>Resume and fork keep model settings (rust-v0.178.0):</strong> <code>codex exec resume</code> and <code>codex exec fork</code> keep the saved model, provider and reasoning effort unless you override them. If you pass an explicit prompt, both commands add piped input to the end of it.</p>
         <p style="margin-top:0.5rem; font-size:0.88rem; color:var(--text-secondary);"><strong>More JSON events (rust-v0.176.0):</strong> <code>codex exec --json</code> also reports message phases, and an event each time Codex creates a subagent.</p>
         <p style="margin-top:0.5rem; font-size:0.88rem; color:var(--text-secondary);"><strong>Fuller JSON output (rust-v0.178.0):</strong> <code>codex exec --json</code> now reports tool calls, hook prompts and subagent activity that it used to leave out. It also labels warnings, so scripts can tell them apart from errors.</p>
@@ -1366,7 +1378,10 @@ codex exec --sandbox workspace-write "update dependencies and fix breaking chang
 codex exec -q "generate changelog from recent commits" > CHANGELOG.md
 
 <span class="cm"># Throwaway session (no session history saved)</span>
-codex exec --ephemeral "check for unused imports"</code></pre>
+codex exec --ephemeral "check for unused imports"
+
+<span class="cm"># Set effort, web search and reviewer for one local run (rust-v0.180.0)</span>
+codex exec --effort high --web-search live --approvals-reviewer auto-review "list outdated dependencies and their security advisories"</code></pre>
         </div>
       </div></div>
     </div>
@@ -1470,7 +1485,7 @@ codex exec --approval-mode never <span class="str">"run all tests and report fai
         </div>
         <div class="callout callout-tip" style="margin-top:1rem;">
           <div class="callout-title">Terminal input approval by default (rust-v0.158.0)</div>
-          <p>Terminal input approval is now enabled by default for commands running with elevated permissions — Codex prompts before sending stdin to a command that has been granted elevated access. Runtime-only permission grants no longer trigger unnecessary approval prompts.</p>
+          <p>Terminal input approval is now enabled by default for commands running with elevated permissions. Codex needs approval before it sends stdin to a command that has elevated access. That approval comes from you or from the automatic reviewer. Runtime-only permission grants no longer trigger unnecessary approval prompts.</p>
         </div>
         <div class="callout callout-tip" style="margin-top:1rem;">
           <div class="callout-title">Expand patch details during approval (rust-v0.167.0)</div>
@@ -1478,7 +1493,19 @@ codex exec --approval-mode never <span class="str">"run all tests and report fai
         </div>
         <div class="callout callout-tip" style="margin-top:1rem;">
           <div class="callout-title">Separate approval for unsandboxed retries (rust-v0.179.0)</div>
-          <p>When Codex retries a sandboxed command without sandbox restrictions, it asks you to approve the retry separately.</p>
+          <p>When Codex retries a sandboxed command without sandbox restrictions, the retry needs its own approval. That approval comes from you or from the automatic reviewer.</p>
+        </div>
+        <div class="callout callout-tip" style="margin-top:1rem;">
+          <div class="callout-title">Automatic approval review by default (rust-v0.180.0)</div>
+          <p>In eligible <code>workspace-write</code> sessions, a separate AI reviewer now approves or denies approval requests for you. A session is eligible when all of these are true:</p>
+          <ul style="padding-left:1.25rem; margin-top:0.5rem; margin-bottom:0.5rem;">
+            <li>You haven't set a reviewer.</li>
+            <li>You use the OpenAI provider with its default endpoint or a recognized OpenAI API URL.</li>
+            <li>The <code>guardian_approval</code> feature is on, which is the default.</li>
+            <li>The approval policy in effect is <code>on-request</code> or <code>granular</code>.</li>
+            <li>The permissions in effect resolve to <code>workspace-write</code>.</li>
+          </ul>
+          <p>Otherwise, the default is manual review. To review requests yourself, set <code>approvals_reviewer = "user"</code> in <code>config.toml</code>. Your own reviewer setting and managed policies still apply.</p>
         </div>
         <div class="callout callout-tip" style="margin-top:1rem;">
           <div class="callout-title">Enterprise: requirements.toml</div>
@@ -1589,8 +1616,14 @@ codex plugin sync</code></pre>
 
 <span class="kw">[otel.exporter.otlp-http]</span>
 <span class="val">endpoint</span> = <span class="str">"http://otel-collector:4318"</span>
-<span class="val">protocol</span> = <span class="str">"json"</span></code></pre>
+<span class="val">protocol</span> = <span class="str">"json"</span>
+
+<span class="cm"># Labels for logs, traces and metrics (rust-v0.180.0)</span>
+<span class="kw">[otel.resource_attributes]</span>
+<span class="val">"deployment.team.name"</span> = <span class="str">"platform"</span>
+<span class="val">"deployment.environment.name"</span> = <span class="str">"production"</span></code></pre>
         </div>
+        <p style="margin-top:1rem;"><strong>Shared labels (rust-v0.180.0):</strong> <code>[otel.resource_attributes]</code> labels logs, traces and metrics from the OTLP exporters you configure. It doesn't turn on an exporter. Admins can enforce individual labels through managed requirements.</p>
         <p style="margin-top:1rem;"><strong>Export through a managed gateway (rust-v0.177.0):</strong> Codex can send OpenTelemetry signals through your managed gateway, using the credentials it already has.</p>
         <p style="margin-top:1rem;"><strong>What gets traced:</strong></p>
         <ul style="padding-left:1.25rem; color:var(--text-secondary); font-size:0.88rem; line-height:2; margin-top:0.5rem;">
@@ -1599,6 +1632,7 @@ codex plugin sync</code></pre>
           <li>Multi-agent thread relationships (rollout tracing)</li>
           <li>Reasoning-token usage (via <code>codex exec --json</code>)</li>
         </ul>
+        <p style="margin-top:1rem;"><strong>TUI diagnostic logs (rust-v0.180.0):</strong> Each TUI launch writes plaintext diagnostic logs to <code>$CODEX_HOME/log/tui/</code> by default. Codex keeps the two newest files per run, up to 1 MiB each. At startup, it deletes logs for runs that have been inactive for 72 hours. <code>RUST_LOG=off</code> doesn't stop these logs. If you set <code>log_dir</code>, they go to <code>&lt;log_dir&gt;/tui/</code> instead. When you include logs in a diagnostic report, Codex adds recent TUI logs too.</p>
         <div class="callout callout-tip" style="margin-top:1rem;">
           <div class="callout-title">Audit Logging via Hooks</div>
           <p>For teams without an OTEL collector, use a <code>PostToolUse</code> hook to append tool calls to a local log file. This gives you a full audit trail with zero infrastructure overhead — see the Hooks section for a recipe.</p>

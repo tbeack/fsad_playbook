@@ -1029,3 +1029,13 @@
 - [x] `CBP-970` [Claude] Update Todo Tools card — sonnet/opusplan on Bedrock/AWS now resolve to Sonnet 5.6 (v2.1.354) → [task-cbp-970.md](completed/task-cbp-970.md)
 
 - [x] `CBP-971` [Claude] Update dangerous-`rm` paragraph — Windows auto mode checks non-literal Git Bash targets (v2.1.358) → [task-cbp-971.md](completed/task-cbp-971.md)
+
+- [x] `CBP-972` [Codex] Correct approval-review text: eligible `workspace-write` sessions default to automatic review (rust-v0.180.0) → [task-cbp-972.md](completed/task-cbp-972.md)
+- [x] `CBP-973` [Codex] Add `--effort`, `--verbosity` and `--reasoning-summary` rows for `codex exec` and `codex review` (rust-v0.180.0) → [task-cbp-973.md](completed/task-cbp-973.md)
+- [x] `CBP-974` [Codex] Add `codex exec` rows for service tier, approval reviewer, web search and memory reads (rust-v0.180.0) → [task-cbp-974.md](completed/task-cbp-974.md)
+- [x] `CBP-975` [Codex] Add MCP note: Codex follows long-running MCP tasks and shows live progress (rust-v0.180.0) → [task-cbp-975.md](completed/task-cbp-975.md)
+- [x] `CBP-976` [Codex] Update session and settings text: start, resume and open settings during a turn (rust-v0.180.0) → [task-cbp-976.md](completed/task-cbp-976.md)
+- [x] `CBP-977` [Codex] Add Terminal Workspace note: file links from either chat, routed by file type (rust-v0.180.0) → [task-cbp-977.md](completed/task-cbp-977.md)
+- [x] `CBP-978` [Codex] Update `/export` row: Codex asks you to retry when history is incomplete (rust-v0.180.0) → [task-cbp-978.md](completed/task-cbp-978.md)
+- [x] `CBP-979` [Codex] Add `[otel.resource_attributes]` to the config row and OTEL example (rust-v0.180.0) → [task-cbp-979.md](completed/task-cbp-979.md)
+- [x] `CBP-980` [Codex] Add Monitoring note: TUI diagnostic logs are on by default (rust-v0.180.0) → [task-cbp-980.md](completed/task-cbp-980.md)
